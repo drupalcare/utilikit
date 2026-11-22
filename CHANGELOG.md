@@ -21,12 +21,23 @@ the record for those.
 
 ### Changed
 
+- **The "Update CSS" button sends a POST request with a CSRF header.** Drupal
+  core's `X-CSRF-Token` header carries the token, which the button fetches from
+  `/session/token` when clicked. The `/utilikit/update-css` endpoint accepts
+  POST only, from logged-in users with the "use utilikit update button"
+  permission. Run `drush updb` after updating so the route is rebuilt.
+- **The CSRF token and an unused CSP nonce are no longer added to
+  `drupalSettings`.**
 - **Settings page redesigned.** The same settings, grouped into numbered
   steps with icons, a header showing the current mode and generated-CSS facts,
   and sticky Save buttons. No setting was added, removed or renamed.
 
 ### Fixed
 
+- **Inline rendering mode stopped Drupal from caching pages.** It set max-age 0
+  on pages that used inline mode. These pages are now cacheable and vary by the
+  `user.is_super_user` cache context. Pages are still not cached while the
+  static CSS file is missing and UtiliKit falls back to inline mode.
 - **"Reset all CSS" turned on "Disable on admin pages".** It now restores the
   install default (off), like the other values it resets.
 - **Log level showed "Warnings" when nothing was saved.** The fallback now

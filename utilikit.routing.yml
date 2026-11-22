@@ -10,7 +10,8 @@
 #
 # Security Features:
 # - Permission-based access control for all routes
-# - CSRF protection via cookie authentication for AJAX endpoints
+# - CSRF protection for the write endpoint via core's X-CSRF-Token request
+#   header check (_csrf_request_header_token)
 # - Cache bypassing for dynamic content and real-time updates
 
 # =============================================================================
@@ -43,10 +44,20 @@ utilikit.update_css:
   defaults:
     _controller: '\Drupal\utilikit\Controller\UtilikitAjaxController::updateCss'
     _title: 'Update CSS'
+  methods: [POST]
   requirements:
     _permission: 'use utilikit update button'
-    _csrf_token: 'TRUE'
+    # Writes state and regenerates site CSS, so only logged-in users may call
+    # it, even if the permission is granted to the anonymous role.
+    _user_is_logged_in: 'TRUE'
+    # The JavaScript fetches a token from core's /session/token route at click
+    # time and sends it in the X-CSRF-Token header. The token key is the
+    # site-wide 'X-CSRF-Token request header' key core uses for REST and
+    # JSON:API, and it is never placed in page output or drupalSettings.
+    _csrf_request_header_token: 'TRUE'
   options:
+    # Cookie authentication only: an authenticated request then always has a
+    # session, so the header token check is never skipped.
     _auth: ['cookie']
     no_cache: TRUE     # Prevents caching for real-time updates
   # Used for:
@@ -106,7 +117,9 @@ utilikit.reference:
 # - 'access utilikit reference': Access to the utility class documentation
 #
 # AJAX Security Features:
-# - Cookie-based authentication prevents CSRF attacks
+# - The CSS update endpoint accepts POST only, from logged-in users, and
+#   requires core's X-CSRF-Token request header (cookie authentication alone
+#   does not prevent CSRF)
 # - Permission checks on every request
 # - Rate limiting implemented in controllers
 # - Input validation and sanitization

@@ -10,9 +10,8 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 /**
  * Tests the UtiliKit AJAX endpoint access control.
  *
- * POST-based AJAX tests with CSRF tokens are better handled in kernel tests
- * where the controller can be called directly. Functional tests verify access
- * control and permission enforcement.
+ * Functional tests verify access control and permission enforcement; the
+ * header token flow is covered in UtilikitAjaxControllerTest.
  *
  * @group utilikit
  */
@@ -67,8 +66,10 @@ class UtilikitAjaxTest extends UtilikitFunctionalTestBase {
   public function testAccessControl() {
     // Test with anonymous user (should be denied).
     $this->drupalLogout();
-    $this->drupalGet('/utilikit/update-css');
-    $this->assertSession()->statusCodeEquals(403);
+    $this->drupalPostJson('/utilikit/update-css', ['mode' => 'inline'], [
+      'X-Requested-With' => 'XMLHttpRequest',
+    ]);
+    $this->assertSame(403, $this->getLastJsonResponseStatusCode());
   }
 
   /**

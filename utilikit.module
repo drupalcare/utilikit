@@ -100,7 +100,6 @@ function _utilikit_attach_inline_settings(array &$attachments, string $submodule
     'adminPreview' => $isAdmin && (bool) $config->get('admin_preview'),
     'activeBreakpoints' => array_keys(UtilikitConstants::DEFAULT_BREAKPOINTS),
     'renderingMode' => 'inline',
-    'csrfToken' => \Drupal::csrfToken()->get('utilikit/update-css'),
     'breakpoints' => UtilikitConstants::BREAKPOINT_VALUES,
   ];
 
@@ -115,6 +114,11 @@ function _utilikit_attach_inline_settings(array &$attachments, string $submodule
   if ($isAdmin && $config->get('dev_mode')) {
     $attachments['#attached']['library'][] = 'utilikit/utilikit.debug';
   }
+
+  // The settings above read configuration and the uid 1 check, so they vary
+  // by the super user context and are invalidated with the settings config.
+  $attachments['#cache']['tags'][] = UtilikitConstants::CACHE_TAG_CONFIG;
+  $attachments['#cache']['contexts'][] = 'user.is_super_user';
 }
 
 /**

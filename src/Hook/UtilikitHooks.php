@@ -4,7 +4,6 @@ namespace Drupal\utilikit\Hook;
 
 use Drupal\Core\Entity\FieldableEntityInterface;
 use Drupal\Core\Entity\EntityInterface;
-use Drupal\Component\Utility\Crypt;
 use Drupal\utilikit\Service\UtilikitConstants;
 use Drupal\Core\Routing\RouteMatchInterface;
 use Drupal\Core\Hook\Attribute\Hook;
@@ -69,6 +68,8 @@ class UtilikitHooks {
       if (!$css_url) {
         \Drupal::logger('utilikit')->warning('Static CSS file not found. Falling back to inline mode.');
         $rendering_mode = 'inline';
+        // Error state: do not cache the fallback, so the next request retries.
+        $attachments['#cache']['max-age'] = 0;
       }
     }
     elseif ($rendering_mode === 'head') {
@@ -104,7 +105,8 @@ class UtilikitHooks {
     }
     $stateManager = \Drupal::service('utilikit.state_manager');
     // Developer tools (devMode, adminPreview, showPageErrors, logLevel) are
-    // restricted to the admin user (uid 1) only.
+    // restricted to the admin user (uid 1) only. The user.is_super_user cache
+    // context below varies on exactly this check.
     $isAdmin = (int) \Drupal::currentUser()->id() === 1;
     $attachments['#attached']['drupalSettings']['utilikit'] = [
       'devMode' => $isAdmin && (bool) $config->get('dev_mode'),
@@ -115,7 +117,6 @@ class UtilikitHooks {
       'adminPreview' => $isAdmin && (bool) $config->get('admin_preview'),
       'activeBreakpoints' => $activeBreakpoints,
       'renderingMode' => $rendering_mode,
-      'csrfToken' => \Drupal::csrfToken()->get('utilikit/update-css'),
       'cssTimestamp' => $stateManager->getCssTimestamp(),
       'breakpoints' => UtilikitConstants::BREAKPOINT_VALUES,
     ];
@@ -155,26 +156,19 @@ class UtilikitHooks {
         ],
       ];
     }
-    // CSP nonce only needed for inline mode (dynamic JS injection)
-    if ($rendering_mode === 'inline') {
-      $nonce = Crypt::randomBytesBase64(16);
-      $attachments['#attached']['drupalSettings']['utilikit']['cspNonce'] = $nonce;
-    }
     // Add cache metadata based on rendering mode.
     $attachments['#cache']['tags'][] = UtilikitConstants::CACHE_TAG_CONFIG;
     $attachments['#cache']['tags'][] = UtilikitConstants::CACHE_TAG_CSS;
     $attachments['#cache']['contexts'][] = 'user.permissions';
     $attachments['#cache']['contexts'][] = 'route';
+    // Core gives uid 1 and admin-role users the same permissions hash, so
+    // user.permissions alone does not separate the uid 1 developer tools.
+    $attachments['#cache']['contexts'][] = 'user.is_super_user';
     $attachments['#cache']['tags'][] = 'utilikit:mode:' . $rendering_mode;
-    // Inline mode: must not leak into page cache since output varies dynamically.
-    // Set max-age to 0 to prevent caching of user-specific/dynamic content.
-    if ($rendering_mode === 'inline') {
-      $attachments['#cache']['max-age'] = 0;
-    }
-    else {
-      // Static/head: theme tag so CSS varies by theme.
-      $attachments['#cache']['tags'][] = UtilikitConstants::CACHE_TAG_THEME;
-    }
+    // Nothing above depends on the session, so every mode, inline included,
+    // is cacheable. The theme tag is added in all modes so one tag set is
+    // invalidated together with the others.
+    $attachments['#cache']['tags'][] = UtilikitConstants::CACHE_TAG_THEME;
   }
 
   /**

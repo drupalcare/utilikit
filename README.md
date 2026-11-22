@@ -580,7 +580,7 @@ Automated test suite at `/admin/config/utilikit/test`:
 ## Security
 
 - **Input Validation**: Multi-layer validation prevents CSS injection
-- **CSRF Protection**: All AJAX endpoints protected with cookie-based CSRF tokens
+- **CSRF Protection**: The CSS update endpoint accepts POST only, from logged-in users, with core's X-CSRF-Token request header
 - **Rate Limiting**: Built-in rate limiting (60 req/min per IP, 5000 classes/request)
 - **Permission-Based Access**: Granular role-based access control
 - **Sanitized Output**: All generated CSS is validated before output

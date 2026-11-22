@@ -139,7 +139,12 @@
 
     // Get settings from drupalSettings
     const mode = drupalSettings.utilikit.renderingMode || 'inline';
-    const csrfToken = drupalSettings.utilikit.csrfToken;
+
+    // Request token for the X-CSRF-Token header. It is fetched from core's
+    // session/token route on each click and kept only in this closure, so it
+    // never appears in page markup or drupalSettings. The token is the
+    // site-wide request-header token core also uses for REST and JSON:API.
+    let csrfToken = '';
 
     // Track retry attempts
     let retryCount = 0;
@@ -153,10 +158,12 @@
      * possible response states including success, error, and retry scenarios.
      */
     function attemptUpdate() {
-      fetch(`/utilikit/update-css?token=${encodeURIComponent(csrfToken)}`, {
+      fetch(Drupal.url('utilikit/update-css'), {
         method: 'POST',
+        credentials: 'same-origin',
         headers: {
           'Content-Type': 'application/json',
+          'X-CSRF-Token': csrfToken,
           'X-Requested-With': 'XMLHttpRequest',
         },
         body: JSON.stringify({
@@ -257,28 +264,53 @@
             );
           }
         })
-        .catch((error) => {
-          arrow.innerHTML = originalArrowHtml;
-          text.textContent = originalText;
-          button.disabled = false;
-          button.classList.remove('utilikit-updating');
-
-          if (error.message.includes('Server error')) {
-            showUpdateMessage(
-              'Server error occurred. Please check the logs.',
-              'error',
-            );
-          } else {
-            showUpdateMessage(
-              'Network error. Please check your connection.',
-              'error',
-            );
-          }
-          console.error('UtiliKit update failed:', error);
-        });
+        .catch(handleFailure);
     }
 
-    attemptUpdate();
+    /**
+     * Restores the button and reports a failed request.
+     *
+     * Shared by the token request and the update request, so both fail with
+     * the same button state and the same messages.
+     *
+     * @param {Error} error
+     *   The error raised by the failed request.
+     */
+    function handleFailure(error) {
+      arrow.innerHTML = originalArrowHtml;
+      text.textContent = originalText;
+      button.disabled = false;
+      button.classList.remove('utilikit-updating');
+
+      if (error.message.includes('Server error')) {
+        showUpdateMessage(
+          'Server error occurred. Please check the logs.',
+          'error',
+        );
+      } else {
+        showUpdateMessage(
+          'Network error. Please check your connection.',
+          'error',
+        );
+      }
+      console.error('UtiliKit update failed:', error);
+    }
+
+    // Fetch the request token once per click; retries reuse it.
+    fetch(Drupal.url('session/token'), {
+      credentials: 'same-origin',
+    })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`Server error: ${response.status}`);
+        }
+        return response.text();
+      })
+      .then((token) => {
+        csrfToken = token;
+        attemptUpdate();
+      })
+      .catch(handleFailure);
   }
 
   /**
