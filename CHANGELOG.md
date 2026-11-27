@@ -14,13 +14,12 @@ the record for those.
 
 ## [Unreleased]
 
+### Changed
+
 - Security: the Playground class breakdown escapes class names and values before building its HTML, so a typed class such as `uk-<img onerror=...>` shows as text.
 - Reference page: the UtiliKit logo now leads the page introduction, so every page UtiliKit creates shows the logo.
 - Extend and Appearance pages: every module and theme description is a short, professional statement that begins with a verb; credits, links and version notes moved out of the info files.
 - New UtiliKit logo in the header of the settings page and of the AI, Playground, Test Suite, Help and Examples pages.
-
-### Changed
-
 - **The "Update CSS" button sends a POST request with a CSRF header.** Drupal
   core's `X-CSRF-Token` header carries the token, which the button fetches from
   `/session/token` when clicked. The `/utilikit/update-css` endpoint accepts
@@ -28,9 +27,6 @@ the record for those.
   permission. Run `drush updb` after updating so the route is rebuilt.
 - **The CSRF token and an unused CSP nonce are no longer added to
   `drupalSettings`.**
-- **Settings page redesigned.** The same settings, grouped into numbered
-  steps with icons, a header showing the current mode and generated-CSS facts,
-  and sticky Save buttons. No setting was added, removed or renamed.
 
 ### Fixed
 
@@ -38,6 +34,11 @@ the record for those.
   on pages that used inline mode. These pages are now cacheable and vary by the
   `user.is_super_user` cache context. Pages are still not cached while the
   static CSS file is missing and UtiliKit falls back to inline mode.
+
+## [1.0.7] (2026-10-09)
+
+### Fixed
+
 - **"Reset all CSS" turned on "Disable on admin pages".** It now restores the
   install default (off), like the other values it resets.
 - **Log level showed "Warnings" when nothing was saved.** The fallback now
@@ -58,11 +59,6 @@ the record for those.
   the choice; `UtilikitCkeditorToolbarIconTest` now fails if either build is
   stale against the plugin source or its build config. Run a cache rebuild
   after updating.
-
-## [1.0.7] (2026-10-09)
-
-### Fixed
-
 - **`utilikit_ckeditor`: the toolbar button had no icon.** In *Text formats →
   Available buttons* it showed as an empty gray box, because the admin library
   set no background image for `.ckeditor5-toolbar-button-utilikit`. Core draws
@@ -101,6 +97,9 @@ the record for those.
 
 ### Changed
 
+- **Settings page redesigned.** The same settings, grouped into numbered
+  steps with icons, a header showing the current mode and generated-CSS facts,
+  and sticky Save buttons. No setting was added, removed or renamed.
 - **`utilikit_ckeditor`: the toolbar panel is reorganized.** It shows the
   styles already on the block as removable, editable chips in plain words
   ("Padding, top: 16px · 768px+"), then *Style* (grouped, "Max width (xw)"
