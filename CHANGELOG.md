@@ -14,6 +14,10 @@ the record for those.
 
 ## [Unreleased]
 
+## [1.0.8] — 2026-11-27
+
+Covers everything since 1.0.7, the last published release.
+
 ### Changed
 
 - Security: the Playground class breakdown escapes class names and values before building its HTML, so a typed class such as `uk-<img onerror=...>` shows as text.
