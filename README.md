@@ -698,9 +698,9 @@ This module is actively maintained by:
 
 - **Primary Maintainer**: Alaa Haddad
 - **Homepage**: https://alaahaddad.com
-- **Documentation**: https://unitedstarsofamerica.com/utilikit/help
-- **Reference**: https://unitedstarsofamerica.com/utilikit/reference
-- **Demo**: https://unitedstarsofamerica.com/utilikit/examples
+- **Documentation**: https://docs.flashwebcenter.com/utilikit
+- **Reference**: https://docs.flashwebcenter.com/utilikit/utility-class-reference
+- **Examples**: https://docs.flashwebcenter.com/utilikit/examples-and-help
 
 ### Support
 
