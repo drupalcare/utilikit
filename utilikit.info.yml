@@ -23,7 +23,7 @@ type: module
 
 # Brief description for module listing and administrative interfaces
 # Concise explanation of the module's core purpose and functionality
-description: 'Provides a utility-first CSS framework that generates the CSS for the utility classes a site uses, with responsive breakpoints.'
+description: 'Provides a utility-first CSS framework that generates the CSS for the utility classes a site uses, with responsive breakpoints. <a href="https://docs.flashwebcenter.com/utilikit">Documentation</a>, <a href="https://apex.flashwebcenter.com/projects/utilikit">Live demo</a>'
 
 # =============================================================================
 # PACKAGING AND ORGANIZATION
