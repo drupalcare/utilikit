@@ -25,7 +25,7 @@
  * @see utilikit.rules.apply.js for rule application logic
  * @see utilikit.behavior.js for element processing workflow
  */
-(function (Drupal, once, drupalSettings) {
+(function utilikitRulesModule(Drupal, once, drupalSettings) {
   Drupal.utilikit = Drupal.utilikit || {};
 
   /**
@@ -97,7 +97,7 @@
    * @return {string[]}
    *   The accepted keywords, or an empty array when the prefix takes none.
    */
-  Drupal.utilikit.keywordsFor = function (prefix) {
+  Drupal.utilikit.keywordsFor = function keywordsFor(prefix) {
     const rule = Drupal.utilikit.rules[prefix];
 
     if (!rule || !rule.isKeyword) {

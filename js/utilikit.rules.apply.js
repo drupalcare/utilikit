@@ -23,7 +23,7 @@
  * @see utilikit.rules.js for rule definitions
  * @see utilikit.behavior.js for element processing workflow
  */
-(function (Drupal, once, drupalSettings) {
+(function utilikitRulesApplyModule(Drupal, once, drupalSettings) {
   Drupal.utilikit = Drupal.utilikit || {};
 
   /**
@@ -50,7 +50,7 @@
    * @return {boolean}
    *   TRUE if the rule was successfully applied, FALSE otherwise.
    */
-  Drupal.utilikit.applySidesRule = function (
+  Drupal.utilikit.applySidesRule = function applySidesRule(
     el,
     rule,
     prefix,
@@ -171,7 +171,7 @@
    * @return {boolean}
    *   TRUE if the shorthand rule was applied, FALSE otherwise.
    */
-  Drupal.utilikit.applySpacingShorthandRule = function (
+  Drupal.utilikit.applySpacingShorthandRule = function applySpacingShorthand(
     el,
     rule,
     prefix,
@@ -333,7 +333,7 @@
       drupalSettings.utilikit.keywords) ||
     {};
 
-  Drupal.utilikit.applyKeywordRule = function (
+  Drupal.utilikit.applyKeywordRule = function applyKeywordRule(
     el,
     rule,
     suffix,
@@ -394,7 +394,7 @@
    * @return {boolean}
    *   TRUE if the transform was applied, FALSE otherwise.
    */
-  Drupal.utilikit.applyTransformRule = function (
+  Drupal.utilikit.applyTransformRule = function applyTransformRule(
     el,
     rule,
     suffix,
@@ -450,7 +450,7 @@
    * @return {boolean}
    *   TRUE if the gap was applied successfully, FALSE otherwise.
    */
-  Drupal.utilikit.applyGapRule = function (
+  Drupal.utilikit.applyGapRule = function applyGapRule(
     el,
     rule,
     prefix,
@@ -525,7 +525,7 @@
    * @return {boolean}
    *   TRUE if the style was applied, FALSE if invalid format.
    */
-  Drupal.utilikit.applyNumericRule = function (
+  Drupal.utilikit.applyNumericRule = function applyNumericRule(
     el,
     rule,
     prefix,
@@ -639,7 +639,7 @@
    * @return {boolean}
    *   TRUE if the color was applied, FALSE if invalid format.
    */
-  Drupal.utilikit.applyColorRule = function (
+  Drupal.utilikit.applyColorRule = function applyColorRule(
     el,
     rule,
     suffix,
@@ -677,7 +677,7 @@
    * @return {boolean}
    *   TRUE if the fractional value was applied, FALSE otherwise.
    */
-  Drupal.utilikit.applyFractionalRule = function (
+  Drupal.utilikit.applyFractionalRule = function applyFractionalRule(
     el,
     rule,
     suffix,
@@ -713,7 +713,7 @@
    * @return {boolean}
    *   TRUE if the range was applied, FALSE otherwise.
    */
-  Drupal.utilikit.applyRangeRule = function (
+  Drupal.utilikit.applyRangeRule = function applyRangeRule(
     el,
     rule,
     suffix,
@@ -751,7 +751,7 @@
    * @return {boolean}
    *   TRUE if the grid template was applied, FALSE otherwise.
    */
-  Drupal.utilikit.applyGridTrackListRule = function (
+  Drupal.utilikit.applyGridTrackListRule = function applyGridTrackListRule(
     el,
     rule,
     className,
@@ -808,7 +808,7 @@
    *   TRUE if any rule handler successfully applied the style, FALSE if
    *   no handler could process the given suffix format.
    */
-  Drupal.utilikit.applyRule = function (
+  Drupal.utilikit.applyRule = function applyRule(
     el,
     rule,
     prefix,

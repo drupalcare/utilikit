@@ -32,7 +32,7 @@
  * - Efficient element processing with minimal DOM manipulation
  * - Static mode detection to skip unnecessary processing
  */
-(function (Drupal, once, drupalSettings) {
+(function utilikitClassesModule(Drupal, once, drupalSettings) {
   // Ensure UtiliKit namespace exists for utility class processing
   Drupal.utilikit = Drupal.utilikit || {};
 
@@ -83,7 +83,7 @@
    * parseGridTemplateClass('uk-gc--fitc-200px-1fr-auto')
    * // Returns: 'grid-template-columns: fit-content(200px) 1fr auto;'
    */
-  Drupal.utilikit.parseGridTemplateClass = function (className) {
+  Drupal.utilikit.parseGridTemplateClass = function parseGridClass(className) {
     // Quick validation - must be UtiliKit class with double dash separator
     if (!className.startsWith('uk-') || !className.includes('--')) {
       return null;
@@ -111,7 +111,7 @@
      * @param {string} str The string to tokenize
      * @return {Array<string>} Array of tokens preserving compound keywords
      */
-    const smartSplit = function (str) {
+    const smartSplit = function splitOutsideBrackets(str) {
       const tokens = [];
       let current = '';
 
@@ -302,7 +302,7 @@
    * const elements = container.querySelectorAll('.utilikit');
    * Drupal.utilikit.applyClasses(elements);
    */
-  Drupal.utilikit.applyClasses = function (elements) {
+  Drupal.utilikit.applyClasses = function applyUtilityClasses(elements) {
     Drupal.utilikit.utilikitLog(
       `Starting to process ${elements.length} elements`,
       { mode: drupalSettings.utilikit?.renderingMode || 'inline' },

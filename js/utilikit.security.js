@@ -27,7 +27,7 @@
  * @see utilikit.reference.js for secure copy functionality
  */
 
-(function (Drupal, once, drupalSettings) {
+(function utilikitSecurityModule(Drupal, once, drupalSettings) {
   Drupal.utilikit = Drupal.utilikit || {};
 
   /**
@@ -372,7 +372,11 @@
    *   );
    *   // Only the <p> tag will be preserved
    */
-  Drupal.utilikit.safeSetHtml = function (element, html, allowedTags = []) {
+  Drupal.utilikit.safeSetHtml = function setSanitizedHtml(
+    element,
+    html,
+    allowedTags = [],
+  ) {
     if (!element || !element.nodeType) {
       return;
     }
@@ -402,7 +406,7 @@
    *     '<span class="icon-check"></span>'
    *   );
    */
-  Drupal.utilikit.showSafeMessage = function (
+  Drupal.utilikit.showSafeMessage = function showSafeMessage(
     text,
     type = 'info',
     iconHtml = '',
@@ -463,7 +467,7 @@
  * These patches wrap existing functionality with security checks without
  * breaking the original API.
  */
-(function (Drupal, once, drupalSettings) {
+(function utilikitSecurityPatches(Drupal, once, drupalSettings) {
   /**
    * Security patch for UtiliKit Reference page behavior.
    *
@@ -473,7 +477,10 @@
    */
   if (Drupal.behaviors.utilikitReference) {
     const originalAttach = Drupal.behaviors.utilikitReference.attach;
-    Drupal.behaviors.utilikitReference.attach = function (context, settings) {
+    Drupal.behaviors.utilikitReference.attach = function attachSecuredReference(
+      context,
+      settings,
+    ) {
       // Call original but with security patches
       originalAttach.call(this, context, settings);
 
@@ -506,7 +513,7 @@
       !Drupal.utilikit.applyClasses._securityWrapped
     ) {
       const originalApplyClasses = Drupal.utilikit.applyClasses;
-      Drupal.utilikit.applyClasses = function (elements) {
+      Drupal.utilikit.applyClasses = function secureApplyClasses(elements) {
         try {
           const safeElements = Array.from(elements).filter((el) => {
             if (!el || !el.classList) return false;
@@ -535,7 +542,7 @@
       return;
     }
     if (attempts < 50) {
-      setTimeout(function () {
+      setTimeout(function retryPatchApplyClasses() {
         tryPatchApplyClasses(attempts + 1);
       }, 20);
     }

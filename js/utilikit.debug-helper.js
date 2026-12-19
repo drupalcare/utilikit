@@ -9,7 +9,7 @@
  * manual style refresh, state management, and console utilities.
  * Only activates when drupalSettings.utilikit.devMode is enabled.
  */
-(function (Drupal, once, drupalSettings) {
+(function utilikitDebugHelperModule(Drupal, once, drupalSettings) {
   Drupal.behaviors.utilikitDebugHelper = {
     attach(context) {
       if (!drupalSettings.utilikit?.devMode) {

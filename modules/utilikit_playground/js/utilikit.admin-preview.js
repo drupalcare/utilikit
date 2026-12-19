@@ -14,7 +14,7 @@
  * Developer: Alaa Haddad https://www.alaahaddad.com.
  */
 
-(function (Drupal, once, drupalSettings) {
+(function utilikitAdminPreviewModule(Drupal, once, drupalSettings) {
   Drupal.utilikit = Drupal.utilikit || {};
 
   /**
@@ -124,7 +124,7 @@
         const tabContents = form.querySelectorAll('.playground-tab-content');
 
         tabs.forEach((tab) => {
-          tab.addEventListener('click', function () {
+          tab.addEventListener('click', function onPreviewTabClick() {
             const targetTab = this.dataset.tab;
 
             // Update tab active states
@@ -342,7 +342,7 @@
         });
 
         // Global reset function
-        window.utilikitResetPlayground = function () {
+        window.utilikitResetPlayground = function utilikitResetPlayground() {
           const resetBtn = document.getElementById('utilikit-reset-btn');
           if (resetBtn) resetBtn.click();
         };

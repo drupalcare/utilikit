@@ -28,7 +28,7 @@
  * @see UtilikitAjaxController.php for server-side processing
  */
 
-(function (Drupal, drupalSettings) {
+(function utilikitUpdateButtonModule(Drupal, drupalSettings) {
   /**
    * UtiliKit Update Button Behavior.
    *
@@ -83,7 +83,7 @@
               const button = document.importNode(source, true);
               document.body.appendChild(button);
 
-              button.addEventListener('click', function () {
+              button.addEventListener('click', function onUpdateButtonClick() {
                 updateUtilikit();
               });
             }
@@ -486,7 +486,7 @@
       newLink.href = newUrl;
       newLink.media = 'all';
 
-      newLink.onload = function () {
+      newLink.onload = function swapInNewStylesheet() {
         if (linkElement.parentNode) {
           linkElement.parentNode.removeChild(linkElement);
         }

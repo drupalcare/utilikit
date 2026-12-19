@@ -7,7 +7,7 @@
  * Provides copy-to-clipboard, live utility class preview playground,
  * and click-to-expand usage panels with security validation throughout.
  */
-(function (Drupal, once) {
+(function utilikitReferenceModule(Drupal, once) {
   Drupal.behaviors.utilikitReference = {
     attach(context, settings, retryCount = 0) {
       const maxRetries = 50;

@@ -33,7 +33,7 @@
  * - Efficient element querying with targeted selectors
  * - Development features disabled in production
  */
-(function (Drupal, once, drupalSettings) {
+(function utilikitBehaviorModule(Drupal, once, drupalSettings) {
   // Ensure UtiliKit namespace exists for behavior integration
   Drupal.utilikit = Drupal.utilikit || {};
 

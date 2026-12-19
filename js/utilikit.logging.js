@@ -33,7 +33,7 @@
  * @see utilikit.behavior.js for core logging integration
  * @see utilikit.helpers.js for base logging infrastructure
  */
-(function (Drupal, once, drupalSettings) {
+(function utilikitLoggingModule(Drupal, once, drupalSettings) {
   // Ensure UtiliKit namespace exists for logging functionality
   Drupal.utilikit = Drupal.utilikit || {};
 
@@ -89,7 +89,7 @@
    *     });
    *   });
    */
-  Drupal.utilikit.logWithTiming = function (operation, callback) {
+  Drupal.utilikit.logWithTiming = function logWithTiming(operation, callback) {
     const startTime = performance.now();
     Drupal.utilikit.utilikitLog(`Starting: ${operation}`, null, 'log');
 
@@ -163,7 +163,7 @@
    *     true
    *   );
    */
-  Drupal.utilikit.logRuleApplication = function (
+  Drupal.utilikit.logRuleApplication = function logRuleApplication(
     element,
     rule,
     value,
@@ -249,7 +249,7 @@
    *     'Performance optimization: switching to static for production'
    *   );
    */
-  Drupal.utilikit.logModeSwitch = function (fromMode, toMode, reason) {
+  Drupal.utilikit.logModeSwitch = function logSwitch(fromMode, toMode, reason) {
     Drupal.utilikit.utilikitLog(
       `Mode switch: ${fromMode} → ${toMode}`,
       {

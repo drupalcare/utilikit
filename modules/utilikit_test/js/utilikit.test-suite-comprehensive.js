@@ -9,7 +9,7 @@
  * @see TestGenerator.php
  * @see utilikit-test-suite.html.twig
  */
-(function (Drupal, once) {
+(function utilikitTestSuiteModule(Drupal, once) {
   Drupal.behaviors.utilikitTest = {
     attach(context) {
       const elements = once('utilikit-test', '.utilikit', context);

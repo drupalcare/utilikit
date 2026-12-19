@@ -9,7 +9,7 @@
  * navigation, visual selection, and real-time filtering.
  */
 
-(function (Drupal, once) {
+(function utilikitPlaygroundAutocompleteModule(Drupal, once) {
   /**
    * UtiliKit rules definition matching PHP rules.
    *
@@ -410,7 +410,7 @@
     let currentSuggestions = [];
 
     // Input event handler
-    classInput.addEventListener('input', function (e) {
+    classInput.addEventListener('input', function onClassInput(e) {
       const { value } = e.target;
       const lastClass = value.split(' ').pop();
 
@@ -475,7 +475,7 @@
           autocomplete
             .querySelectorAll('.autocomplete-item')
             .forEach((item) => {
-              item.addEventListener('click', function () {
+              item.addEventListener('click', function onSuggestionClick() {
                 const suggestion = this.dataset.value;
                 const classes = classInput.value.split(' ');
                 classes[classes.length - 1] = suggestion;
@@ -502,7 +502,7 @@
     });
 
     // Keyboard navigation
-    classInput.addEventListener('keydown', function (e) {
+    classInput.addEventListener('keydown', function onClassInputKeydown(e) {
       const items = autocomplete.querySelectorAll('.autocomplete-item');
       const isVisible = autocomplete.style.display !== 'none';
 
@@ -551,7 +551,7 @@
     });
 
     // Hide autocomplete when clicking outside
-    classInput.addEventListener('blur', function () {
+    classInput.addEventListener('blur', function onClassInputBlur() {
       // Delay to allow click events on autocomplete items
       setTimeout(() => {
         autocomplete.style.display = 'none';
@@ -561,7 +561,7 @@
     });
 
     // Focus management
-    classInput.addEventListener('focus', function () {
+    classInput.addEventListener('focus', function onClassInputFocus() {
       // Re-trigger suggestions if input has a partial class
       if (this.value) {
         this.dispatchEvent(new Event('input'));

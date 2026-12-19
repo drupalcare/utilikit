@@ -10,7 +10,7 @@
  * of global settings to ensure examples display correctly.
  */
 
-(function (Drupal, once, drupalSettings) {
+(function utilikitExamplesModule(Drupal, once, drupalSettings) {
   /**
    * UtiliKit Examples behavior.
    *
@@ -58,8 +58,8 @@
         'utilikit-hover-demo',
         '[data-hover-class][data-default-class]',
         context,
-      ).forEach(function (el) {
-        el.addEventListener('mouseover', function () {
+      ).forEach(function bindHoverClassSwap(el) {
+        el.addEventListener('mouseover', function applyHoverClass() {
           this.className = this.dataset.hoverClass;
           if (
             typeof Drupal.utilikit !== 'undefined' &&
@@ -68,7 +68,7 @@
             Drupal.utilikit.applyClasses([this]);
           }
         });
-        el.addEventListener('mouseout', function () {
+        el.addEventListener('mouseout', function restoreDefaultClass() {
           this.className = this.dataset.defaultClass;
           if (
             typeof Drupal.utilikit !== 'undefined' &&

@@ -10,7 +10,7 @@
  * helpers, and comprehensive style inspection tools.
  */
 
-(function (Drupal, once, drupalSettings) {
+(function utilikitPlaygroundEnhancedModule(Drupal, once, drupalSettings) {
   /**
    * Preset examples configuration.
    */
@@ -181,7 +181,7 @@
    */
   function initPresetExamples(wrapper) {
     wrapper.querySelectorAll('.preset-btn').forEach((btn) => {
-      btn.addEventListener('click', function () {
+      btn.addEventListener('click', function onPresetClick() {
         const preset = presetExamples[this.dataset.preset];
         if (!preset) return;
 
@@ -221,7 +221,7 @@
       window.utilikitPlaygroundState?.selectedClasses || new Set();
 
     wrapper.querySelectorAll('.builder-chip').forEach((chip) => {
-      chip.addEventListener('click', function () {
+      chip.addEventListener('click', function onBuilderChipClick() {
         const className = this.dataset.class;
 
         if (this.classList.contains('active')) {
@@ -249,7 +249,7 @@
     const colorValue = document.getElementById('utilikit-color-value');
 
     wrapper.querySelectorAll('.color-swatch').forEach((swatch) => {
-      swatch.addEventListener('click', function () {
+      swatch.addEventListener('click', function onColorSwatchClick() {
         const { color } = this.dataset;
         colorPicker.value = color;
         colorValue.value = color;
@@ -283,7 +283,7 @@
     const sizeIndicator = wrapper.querySelector('.viewport-size-indicator');
 
     viewportBtns.forEach((btn) => {
-      btn.addEventListener('click', function () {
+      btn.addEventListener('click', function onViewportClick() {
         const { viewport } = this.dataset;
 
         viewportBtns.forEach((b) => b.classList.remove('active'));
@@ -353,7 +353,7 @@
         responsiveOutput
           .querySelectorAll('.responsive-variant')
           .forEach((variant) => {
-            variant.addEventListener('click', function () {
+            variant.addEventListener('click', function onVariantClick() {
               const className = this.dataset.class;
               const classInput = document.getElementById(
                 'utilikit-class-input',
@@ -458,7 +458,7 @@
 
     window.utilikitPlaygroundState = stateManager;
 
-    resetBtn.addEventListener('click', function () {
+    resetBtn.addEventListener('click', function onResetClick() {
       wrapper.querySelectorAll('.preset-btn').forEach((btn) => {
         btn.classList.remove('active');
       });

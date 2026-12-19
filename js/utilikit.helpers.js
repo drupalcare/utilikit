@@ -31,7 +31,7 @@
  * - Development-friendly error messages with actionable feedback
  * - Cross-browser compatibility for all supported operations
  */
-(function (Drupal, once, drupalSettings) {
+(function utilikitHelpersModule(Drupal, once, drupalSettings) {
   // Ensure UtiliKit namespace exists for helper functions
   Drupal.utilikit = Drupal.utilikit || {};
 
@@ -78,7 +78,7 @@
    * parseColorWithAlpha('invalid')
    * // Returns: null
    */
-  Drupal.utilikit.parseColorWithAlpha = function (suffix) {
+  Drupal.utilikit.parseColorWithAlpha = function parseColorWithAlpha(suffix) {
     let match;
 
     // Match 6-digit hex color with optional alpha (0-100) and optional
@@ -159,7 +159,7 @@
    *   return; // Skip processing for inapplicable breakpoint
    * }
    */
-  Drupal.utilikit.breakpointApplies = function (bp) {
+  Drupal.utilikit.breakpointApplies = function breakpointApplies(bp) {
     const minWidth = Drupal.utilikit.breakpoints[bp];
     return typeof minWidth === 'number' && window.innerWidth >= minWidth;
   };
@@ -204,7 +204,7 @@
    * convertDecimalNotation('100px')
    * // Returns: "100px"
    */
-  Drupal.utilikit.convertDecimalNotation = function (value) {
+  Drupal.utilikit.convertDecimalNotation = function toDecimalNotation(value) {
     // Only replace digit-d-digit (decimal notation) with digit.digit; do not replace every 'd'.
     return value.replace(/(\d)d(\d)/g, '$1.$2');
   };
@@ -249,7 +249,7 @@
    * Drupal.utilikit.parseTransform(element, 'rotate', 90);
    * // Result: Previous rotation is replaced, scale is preserved
    */
-  Drupal.utilikit.parseTransform = function (el, type, value) {
+  Drupal.utilikit.parseTransform = function parseTransform(el, type, value) {
     let transform = el.style.transform || '';
 
     // Remove any existing transform of the same type to prevent duplicates
@@ -324,7 +324,12 @@
    *   'uk-op--150'
    * );
    */
-  Drupal.utilikit.logInvalid = function (message, suffix, rule, className) {
+  Drupal.utilikit.logInvalid = function reportInvalidClass(
+    message,
+    suffix,
+    rule,
+    className,
+  ) {
     const errorMsg = `UtiliKit: ${message} "${suffix}" for "${rule.css}" in class "${className}".`;
     const settings = drupalSettings.utilikit || {};
     const isDevMode = !!settings.devMode;

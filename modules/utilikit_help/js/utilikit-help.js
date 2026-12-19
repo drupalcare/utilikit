@@ -8,7 +8,7 @@
  * and mobile-responsive navigation for the help documentation.
  */
 
-(function (Drupal, once) {
+(function utilikitHelpModule(Drupal, once) {
   /**
    * UtiliKit Help - Force inline rendering for examples.
    */
@@ -80,11 +80,11 @@
     const buttonList = tabButtons;
     for (let i = 0; i < buttonList.length; i += 1) {
       const button = buttonList[i];
-      button.addEventListener('click', function () {
+      button.addEventListener('click', function onTabButtonClick() {
         switchToTab(this.dataset.tab, tabButtons, tabContents, tabsWrapper);
       });
 
-      button.addEventListener('keydown', function (event) {
+      button.addEventListener('keydown', function onTabButtonKeydown(event) {
         if (event.key === 'Enter' || event.key === ' ') {
           event.preventDefault();
           this.click();
@@ -229,7 +229,7 @@
       code.classList.add('is-copyable');
       code.title = 'Click to copy';
 
-      code.addEventListener('click', function () {
+      code.addEventListener('click', function onCodeClickCopy() {
         copyText(this.textContent, this);
       });
     }

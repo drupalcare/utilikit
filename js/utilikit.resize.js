@@ -32,7 +32,7 @@
  * - Handles orientation change events for mobile optimization
  * - Compatible with UtiliKit's core functionality requirements
  */
-(function (Drupal, once, drupalSettings) {
+(function utilikitResizeModule(Drupal, once, drupalSettings) {
   // Ensure UtiliKit namespace exists for resize functionality
   Drupal.utilikit = Drupal.utilikit || {};
 
@@ -68,7 +68,7 @@
    * // Handle resize with explicit document context
    * Drupal.utilikit.handleResize(document);
    */
-  Drupal.utilikit.handleResize = function (context) {
+  Drupal.utilikit.handleResize = function handleResize(context) {
     // Skip processing in static mode where CSS is pre-generated
     if (Drupal.utilikit.renderingMode === 'static') {
       return;
@@ -174,7 +174,10 @@
    * const container = document.querySelector('.dynamic-content');
    * Drupal.utilikit.initResizeListener(container, 75);
    */
-  Drupal.utilikit.initResizeListener = function (context, debounceMs = 50) {
+  Drupal.utilikit.initResizeListener = function startResizeListener(
+    context,
+    debounceMs = 50,
+  ) {
     // Skip initialization in static mode where resize handling is unnecessary
     if (Drupal.utilikit.renderingMode === 'static') {
       return;

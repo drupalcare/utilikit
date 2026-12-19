@@ -33,7 +33,7 @@
  * - Integration with CSS media query specifications
  * - Support for custom breakpoint configurations
  */
-(function (Drupal, once, drupalSettings) {
+(function utilikitEnvironmentModule(Drupal, once, drupalSettings) {
   // Ensure UtiliKit namespace exists for environment setup
   Drupal.utilikit = Drupal.utilikit || {};
 
@@ -177,7 +177,7 @@
    * // Check if at least medium size
    * const isAtLeastMedium = ['md', 'lg', 'xl', 'xxl'].includes(Drupal.utilikit.getBreakpoint());
    */
-  Drupal.utilikit.getBreakpoint = function () {
+  Drupal.utilikit.getBreakpoint = function getBreakpoint() {
     const width = window.innerWidth;
     if (width >= Drupal.utilikit.breakpoints.xxl) return 'xxl';
     if (width >= Drupal.utilikit.breakpoints.xl) return 'xl';
@@ -235,7 +235,11 @@
    *   elementsProcessed: 42
    * }, 'log');
    */
-  Drupal.utilikit.utilikitLog = function (message, data = null, type = 'log') {
+  Drupal.utilikit.utilikitLog = function logUtilikitMessage(
+    message,
+    data = null,
+    type = 'log',
+  ) {
     const { isDevMode } = Drupal.utilikit;
     const logLevel = Drupal.utilikit.logLevel ?? 'off';
 
@@ -306,7 +310,7 @@
    * // Update drupalSettings.utilikit configuration, then:
    * Drupal.utilikit.initEnvironment(document);
    */
-  Drupal.utilikit.initEnvironment = function (context) {
+  Drupal.utilikit.initEnvironment = function initEnvironment(context) {
     // Initialize or validate core state management object
     if (!Drupal.utilikit.state || !Drupal.utilikit.state.initialized) {
       Drupal.utilikit.state = {
