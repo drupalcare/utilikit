@@ -1,4 +1,6 @@
 /**
+ * @param {Object} Drupal The Drupal global object.
+ * @param {Function} once The core once() function for one-time element processing.
  * @file
  * Asks for confirmation before a settings-form button with data-utilikit-confirm submits.
  *

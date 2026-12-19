@@ -1,7 +1,7 @@
 /**
- * @param Drupal
- * @param once
- * @param drupalSettings
+ * @param {Object} Drupal The Drupal global object.
+ * @param {Function} once The core once() function for one-time element processing.
+ * @param {Object} drupalSettings The settings passed from the server.
  * @file
  * UtiliKit Security Framework and XSS Prevention System.
  *
@@ -452,9 +452,9 @@
 })(Drupal, once, drupalSettings);
 
 /**
- * @param Drupal
- * @param once
- * @param drupalSettings
+ * @param {Object} Drupal The Drupal global object.
+ * @param {Function} once The core once() function for one-time element processing.
+ * @param {Object} drupalSettings The settings passed from the server.
  * @file
  * Security Patches for Existing UtiliKit Functions.
  *
@@ -497,7 +497,7 @@
    *
    * Defers until applyClasses is defined (classes.js loads after security.js),
    * then wraps it to validate elements and CSS classes before processing.
-   * @param attempts
+   * @param {number} attempts How many times the patch has already been retried.
    */
   (function tryPatchApplyClasses(attempts) {
     if (

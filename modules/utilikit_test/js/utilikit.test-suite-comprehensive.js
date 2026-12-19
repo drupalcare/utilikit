@@ -1,6 +1,6 @@
 /**
- * @param Drupal
- * @param once
+ * @param {Object} Drupal The Drupal global object.
+ * @param {Function} once The core once() function for one-time element processing.
  * @file
  * UtiliKit Test Suite Runner.
  *

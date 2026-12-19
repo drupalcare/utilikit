@@ -1,7 +1,7 @@
 /**
- * @param Drupal
- * @param once
- * @param drupalSettings
+ * @param {Object} Drupal The Drupal global object.
+ * @param {Function} once The core once() function for one-time element processing.
+ * @param {Object} drupalSettings The settings passed from the server.
  * @file
  * Enhanced UtiliKit Playground functionality.
  *
@@ -156,7 +156,7 @@
 
   /**
    * Switches to a specific tab programmatically.
-   * @param tabName
+   * @param {string} tabName The data-tab value of the tab to show.
    */
   function switchToTab(tabName) {
     const form = document.getElementById('utilikit-preview-form');
@@ -177,7 +177,7 @@
 
   /**
    * Preset examples — auto-switch to correct tab.
-   * @param wrapper
+   * @param {HTMLElement} wrapper The playground wrapper element.
    */
   function initPresetExamples(wrapper) {
     wrapper.querySelectorAll('.preset-btn').forEach((btn) => {
@@ -213,7 +213,7 @@
 
   /**
    * Visual class builder chip handlers.
-   * @param wrapper
+   * @param {HTMLElement} wrapper The playground wrapper element.
    */
   function initClassBuilder(wrapper) {
     const classInput = document.getElementById('utilikit-class-input');
@@ -242,7 +242,7 @@
 
   /**
    * Color palette swatch handlers.
-   * @param wrapper
+   * @param {HTMLElement} wrapper The playground wrapper element.
    */
   function initColorPalette(wrapper) {
     const colorPicker = document.getElementById('utilikit-color-picker');
@@ -275,7 +275,7 @@
 
   /**
    * Viewport control buttons.
-   * @param wrapper
+   * @param {HTMLElement} wrapper The playground wrapper element.
    */
   function initViewportControls(wrapper) {
     const viewportBtns = wrapper.querySelectorAll('.viewport-btn');
@@ -299,7 +299,7 @@
 
   /**
    * Responsive class converter input handler.
-   * @param wrapper
+   * @param {HTMLElement} wrapper The playground wrapper element.
    */
   function initResponsiveConverter(wrapper) {
     /**
@@ -386,7 +386,7 @@
 
   /**
    * Tutorial overlay.
-   * @param wrapper
+   * @param {HTMLElement} wrapper The playground wrapper element.
    */
   function initTutorial(wrapper) {
     const overlay = document.getElementById('tutorial-overlay');
@@ -418,7 +418,7 @@
 
   /**
    * Style inspector update on form submit.
-   * @param wrapper
+   * @param {HTMLElement} wrapper The playground wrapper element.
    */
   function enhanceFormSubmit(wrapper) {
     const form = document.getElementById('utilikit-preview-form');
@@ -445,7 +445,7 @@
 
   /**
    * Reset enhancements — clear builder state.
-   * @param wrapper
+   * @param {HTMLElement} wrapper The playground wrapper element.
    */
   function initResetEnhancements(wrapper) {
     const resetBtn = document.getElementById('utilikit-reset-btn');
@@ -577,7 +577,7 @@
 
   /**
    * Converts a class name to a readable CSS effect description.
-   * @param className
+   * @param {string} className The UtiliKit utility class name.
    */
   function getClassEffect(className) {
     const parts = className.split('--');
@@ -694,8 +694,8 @@
    *
    * 'd' is the decimal separator, 'pr' means percent, and px is the default
    * unit when none is given.
-   * @param raw
-   * @param prefix
+   * @param {string} raw The value part of the class name.
+   * @param {string} prefix The utility prefix, such as lh.
    */
   function formatNumeric(raw, prefix) {
     if (raw === 'auto') return 'auto';
@@ -715,7 +715,7 @@
 
   /**
    * Gets property name from class name.
-   * @param className
+   * @param {string} className The UtiliKit utility class name.
    */
   function getPropertyName(className) {
     const prefixMap = {

@@ -64,9 +64,9 @@ function sourceHash() {
 
 /**
  * Maps every CKEditor 5 import to the CKEDITOR global — core 12's function.
- * @param root0
- * @param root0.request
- * @param callback
+ * @param {Object} data The webpack externals request data.
+ * @param {string} data.request The module path being imported.
+ * @param {Function} callback Called with the external name, or with no arguments to bundle normally.
  */
 function ckeditorExternals({ request }, callback) {
   // Map all ckeditor5 imports to the CKEDITOR UMD global.

@@ -1,6 +1,6 @@
 /**
- * @param Drupal
- * @param drupalSettings
+ * @param {Object} Drupal The Drupal global object.
+ * @param {Object} drupalSettings The settings passed from the server.
  * @file
  * UtiliKit Update Button System and CSS Regeneration Controller.
  *
