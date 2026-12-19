@@ -530,11 +530,13 @@
             originalApplyClasses.call(this, safeElements);
           }
           if (safeElements.length < elements.length) {
+            // eslint-disable-next-line no-console
             console.warn(
               'UtiliKit: Some elements filtered out for security reasons',
             );
           }
         } catch (error) {
+          // eslint-disable-next-line no-console
           console.error('UtiliKit: Security error in applyClasses:', error);
         }
       };
@@ -557,6 +559,7 @@
    */
   if (typeof updateUtilikit === 'function') {
     // This would need to be applied to the update button code
+    // eslint-disable-next-line no-console
     console.warn('UtiliKit: Update button needs security patching');
   }
 })(Drupal, once, drupalSettings);

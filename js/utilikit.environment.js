@@ -262,8 +262,10 @@
 
     // Output to appropriate console method based on message type
     if (type === 'log') {
+      // eslint-disable-next-line no-console
       console.log(prefix, message, data ?? '');
     } else if (type === 'warn') {
+      // eslint-disable-next-line no-console
       console.warn(prefix, message, data ?? '');
     }
   };

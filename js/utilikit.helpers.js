@@ -342,6 +342,7 @@
         Drupal.utilikit.utilikitLog(errorMsg, null, 'warn');
       } else {
         // Fallback to direct console warning if logging system unavailable
+        // eslint-disable-next-line no-console
         console.warn(errorMsg);
       }
 

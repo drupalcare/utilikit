@@ -90,6 +90,7 @@
           }
         })
         .catch((error) => {
+          // eslint-disable-next-line no-console
           console.error('Failed to load UtiliKit update button:', error);
         });
     },
@@ -177,6 +178,7 @@
               try {
                 return JSON.parse(body);
               } catch (e) {
+                // eslint-disable-next-line no-console
                 console.error('Server error response:', body);
                 throw new Error(`Server error: ${response.status}`);
               }
@@ -287,6 +289,7 @@
       } else {
         showUpdateMessage('Network error. Check your connection.', 'error');
       }
+      // eslint-disable-next-line no-console
       console.error('UtiliKit update failed:', error);
     }
 

@@ -72,6 +72,7 @@
   if (!published) {
     // Not a warning. With no rules, every uk- class silently stops working,
     // and a person would be left inspecting CSS that was never generated.
+    // eslint-disable-next-line no-console
     console.error(
       'UtiliKit: no rule definitions were delivered to the page. ' +
         'drupalSettings.utilikit.rules is missing, so no utility class can be ' +

@@ -35,6 +35,7 @@
           initializeInteractiveExample(element);
           addHoverEffects(element);
         } catch (error) {
+          // eslint-disable-next-line no-console
           console.error('UtiliKit Reference: Initialization failed', error);
         }
       }
@@ -53,6 +54,7 @@
       navigator.clipboard.writeText(text).then(
         () => showCopySuccess(button),
         (err) => {
+          // eslint-disable-next-line no-console
           console.error('Clipboard API failed:', err);
           fallbackCopy(text, button);
         },
@@ -86,6 +88,7 @@
         showCopyError(button);
       }
     } catch (err) {
+      // eslint-disable-next-line no-console
       console.error('Fallback copy failed:', err);
       showCopyError(button);
     }
@@ -157,6 +160,7 @@
             }, 300);
           }
         } catch (error) {
+          // eslint-disable-next-line no-console
           console.error('UtiliKit: Example click failed', error);
         }
       });
@@ -202,6 +206,7 @@
           Drupal.utilikit.applyClasses([preview]);
         }
       } catch (error) {
+        // eslint-disable-next-line no-console
         console.error('UtiliKit: Preview update failed', error);
         preview.className = 'example-preview utilikit';
         preview.removeAttribute('style');
@@ -281,6 +286,7 @@
           activePanel = panel;
           activeItem = item;
         } catch (error) {
+          // eslint-disable-next-line no-console
           console.error('UtiliKit: Expand panel failed', error);
         }
       });
