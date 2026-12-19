@@ -126,8 +126,8 @@ class UtilikitHooks {
       $fileManager->ensureStaticCssFile();
       // Attach the static mode JS library.
       $attachments['#attached']['library'][] = 'utilikit/utilikit.static';
-      // Attach the generated CSS via library (weight 999 ensures it loads last).
-      // The actual file URL is injected via hook_library_info_alter().
+      // Attach the generated CSS via library (weight 999 ensures it loads
+      // last). The actual file URL is injected via hook_library_info_alter().
       $attachments['#attached']['library'][] = 'utilikit/utilikit.static.css';
     }
     elseif ($rendering_mode === 'head') {
