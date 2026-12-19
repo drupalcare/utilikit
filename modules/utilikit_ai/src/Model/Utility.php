@@ -89,7 +89,7 @@ final readonly class Utility {
     $parts = [];
 
     if (!empty($this->flags['isColor'])) {
-      $parts[] = 'a hex colour with no leading hash, such as 3b82f6';
+      $parts[] = 'a hex color with no leading hash, such as 3b82f6';
     }
 
     if (!empty($this->flags['isOpacity'])) {

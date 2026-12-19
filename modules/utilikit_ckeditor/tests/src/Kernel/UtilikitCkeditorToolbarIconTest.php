@@ -15,7 +15,7 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * as an EMPTY span, `.ckeditor5-toolbar-button-<item>`, and leaves the icon to
  * the plugin's admin library as a CSS background image. Until 1.0.7 this
  * module's admin library existed but set no background image, so "Available
- * buttons" showed a blank grey box. Nothing went red, because nothing looked.
+ * buttons" showed a blank gray box. Nothing went red, because nothing looked.
  *
  * The toolbar item names are read from the plugin definition, not typed here,
  * so a second button added later without an icon fails this test too.

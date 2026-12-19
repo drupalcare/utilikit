@@ -347,8 +347,8 @@
     // on — which drifted from what the engine actually accepts. A reference
     // page that lists fewer values than the engine allows is a reference page
     // that is wrong.
-    const keywordsFor = (prefix) =>
-      Drupal.utilikit.keywordsFor ? Drupal.utilikit.keywordsFor(prefix) : [];
+    const keywordsFor = (forPrefix) =>
+      Drupal.utilikit.keywordsFor ? Drupal.utilikit.keywordsFor(forPrefix) : [];
     const prefixKeywords = keywordsFor(prefix);
 
     if (prefixKeywords.length) {

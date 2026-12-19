@@ -3,7 +3,7 @@
  * The UtiliKit panel inside the CKEditor 5 toolbar dropdown.
  *
  * IT IS DRAWN WITH CKEDITOR'S OWN PARTS. Fields carry `ck-input`, the primary
- * button `ck-button-action`, and every colour, size and spacing below is one
+ * button `ck-button-action`, and every color, size and spacing below is one
  * of CKEditor's custom properties, so the panel follows the editor's theme
  * rather than imposing a second look.
  *

@@ -48,7 +48,7 @@
         const name = attr.name.toLowerCase();
         if (
           name.startsWith('on') ||
-          // The sanitiser that strips javascript: URLs — the literal below is
+          // The sanitizer that strips javascript: URLs — the literal below is
           // what it detects, not something this code builds.
           // eslint-disable-next-line no-script-url
           attr.value.trim().toLowerCase().startsWith('javascript:')

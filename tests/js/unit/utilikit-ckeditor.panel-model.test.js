@@ -92,7 +92,7 @@ describe('grouping and labels', () => {
 });
 
 describe('which control a value needs', () => {
-  test('keyword rules get a list, colours a picker, the rest a field', () => {
+  test('keyword rules get a list, colors a picker, the rest a field', () => {
     expect(model.valueKind(byPrefix.ta)).toBe('keyword');
     expect(model.valueKind(byPrefix.bc)).toBe('color');
     expect(model.valueKind(byPrefix.pd)).toBe('text');
@@ -198,7 +198,7 @@ describe('words for people', () => {
   });
 });
 
-describe('colour opacity and state suffixes', () => {
+describe('color opacity and state suffixes', () => {
   // The grammar is UtilikitCssGenerator::parseColorWithAlpha():
   // hex, then an optional -NN opacity, then an optional -h, -f or -a state.
   // Measured 2026-10-08 on sts.local: the chip for uk-tc--3b82f6-h read
@@ -253,7 +253,7 @@ describe('colour opacity and state suffixes', () => {
     ).toBe('uk-md-tc--3b82f6-50-h');
   });
 
-  test('a hover colour and a plain colour are different slots', () => {
+  test('a hover color and a plain color are different slots', () => {
     expect(
       model.setClass(['uk-tc--333'], 'uk-tc--3b82f6-h', withTc, breakpoints),
     ).toEqual(['uk-tc--333', 'uk-tc--3b82f6-h']);
@@ -267,8 +267,8 @@ describe('colour opacity and state suffixes', () => {
     ).toEqual(['uk-tc--333', 'uk-tc--000-h']);
   });
 
-  test('a trailing -h on a non-colour rule is NOT a state', () => {
-    // Only colour rules take a state; on padding "-h" is part of the value.
+  test('a trailing -h on a non-color rule is NOT a state', () => {
+    // Only color rules take a state; on padding "-h" is part of the value.
     const parsed = parse('uk-pd--16px-h');
     expect(parsed).toMatchObject({ value: '16px-h', state: '' });
     expect(model.chipText(parsed, 'uk-pd--16px-h', widths)).toBe(
@@ -276,7 +276,7 @@ describe('colour opacity and state suffixes', () => {
     );
   });
 
-  test('a colour value outside the grammar is shown as typed', () => {
+  test('a color value outside the grammar is shown as typed', () => {
     const parsed = parse('uk-tc--blue-h');
     expect(parsed).toMatchObject({ value: 'blue-h', state: '' });
   });

@@ -36,7 +36,7 @@ export default class UtilikitCommand extends Command {
    *   The marker class the engine requires.
    */
   execute({ classes, marker }) {
-    const model = this.editor.model;
+    const { model } = this.editor;
 
     model.change((writer) => {
       const block = this._closestBlock();
@@ -72,7 +72,7 @@ export default class UtilikitCommand extends Command {
    *   The block, or null when there is not one.
    */
   _closestBlock() {
-    const selection = this.editor.model.document.selection;
+    const { selection } = this.editor.model.document;
     const block = selection.getFirstPosition().parent;
 
     if (!block || !this.editor.model.schema.isBlock(block)) {

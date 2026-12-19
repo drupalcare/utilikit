@@ -202,9 +202,8 @@
         const numMatch = part.match(/^(\d+(?:\.\d+)?)(px|pr|em|rem)?$/);
         if (!numMatch) return false;
 
-        let unit = 'px';
-        if (numMatch[2] === 'pr') unit = '%';
-        else if (numMatch[2]) unit = numMatch[2];
+        let unit = numMatch[2] || 'px';
+        if (unit === 'pr') unit = '%';
 
         values.push(numMatch[1] + unit);
       }
@@ -224,31 +223,25 @@
     switch (values.length) {
       case 1:
         // uk-pd--20 → padding: 20px (all sides)
-        blockStart = values[0];
-        inlineEnd = values[0];
-        blockEnd = values[0];
-        inlineStart = values[0];
+        [blockStart] = values;
+        inlineEnd = blockStart;
+        blockEnd = blockStart;
+        inlineStart = blockStart;
         break;
       case 2:
         // uk-pd--12-24 → padding: 12px 24px (block inline)
-        blockStart = values[0];
-        blockEnd = values[0];
-        inlineEnd = values[1];
-        inlineStart = values[1];
+        [blockStart, inlineEnd] = values;
+        blockEnd = blockStart;
+        inlineStart = inlineEnd;
         break;
       case 3:
         // uk-pd--12-24-36 → padding: 12px 24px 36px (block-start inline block-end)
-        blockStart = values[0];
-        inlineEnd = values[1];
-        inlineStart = values[1];
-        blockEnd = values[2];
+        [blockStart, inlineEnd, blockEnd] = values;
+        inlineStart = inlineEnd;
         break;
       case 4:
         // uk-pd--12-24-36-48 → (block-start inline-end block-end inline-start)
-        blockStart = values[0];
-        inlineEnd = values[1];
-        blockEnd = values[2];
-        inlineStart = values[3];
+        [blockStart, inlineEnd, blockEnd, inlineStart] = values;
         break;
       default:
         return false;
@@ -567,7 +560,8 @@
     if (rule.isInteger) {
       const match = suffix.match(/^(-?\d+)$/);
       if (!match) return false;
-      el.style[rule.css] = match[1];
+      const [, integer] = match;
+      el.style[rule.css] = integer;
       utiliKitProperties.add(rule.css);
       return true;
     }

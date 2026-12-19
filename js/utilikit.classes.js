@@ -158,14 +158,13 @@
     while (i < tokens.length) {
       const token = tokens[i];
 
+      // Handle repeat() with no arguments after it
+      if (token === 'repeat' && i + 1 >= tokens.length) {
+        parsed.push('repeat(/* missing args */)');
+        i++;
+      }
       // Handle repeat() function parsing
-      if (token === 'repeat') {
-        if (i + 1 >= tokens.length) {
-          parsed.push('repeat(/* missing args */)');
-          i++;
-          continue;
-        }
-
+      else if (token === 'repeat') {
         // Get repeat count (number or keyword like auto-fit)
         const count = keywords[tokens[i + 1]] || tokens[i + 1];
         i += 2;
@@ -356,10 +355,9 @@
 
         // Determine breakpoint and utility prefix
         if (prefixParts.length === 1) {
-          prefix = prefixParts[0];
+          [prefix] = prefixParts;
         } else if (prefixParts.length === 2) {
-          bp = prefixParts[0];
-          prefix = prefixParts[1];
+          [bp, prefix] = prefixParts;
         } else {
           return;
         }

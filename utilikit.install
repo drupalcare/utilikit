@@ -42,7 +42,7 @@ function utilikit_install(): void {
   $file_system = \Drupal::service('file_system');
 
   if (!$file_system->prepareDirectory($directory, FileSystemInterface::CREATE_DIRECTORY | FileSystemInterface::MODIFY_PERMISSIONS)) {
-    \Drupal::messenger()->addWarning(t('Could not create UtiliKit CSS directory. Please check file permissions.'));
+    \Drupal::messenger()->addWarning(t('Could not create UtiliKit CSS directory. Check file permissions.'));
   }
 
   // Set comprehensive default configuration.

@@ -236,7 +236,7 @@
    * }, 'log');
    */
   Drupal.utilikit.utilikitLog = function (message, data = null, type = 'log') {
-    const isDevMode = Drupal.utilikit.isDevMode;
+    const { isDevMode } = Drupal.utilikit;
     const logLevel = Drupal.utilikit.logLevel ?? 'off';
 
     // Skip all logging if not in development mode or logging is disabled

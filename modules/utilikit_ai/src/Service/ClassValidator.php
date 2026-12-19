@@ -73,12 +73,12 @@ final class ClassValidator implements ClassValidatorInterface {
       );
     }
 
-    // A leading hash on a colour fails the shape check, and "the shape is
+    // A leading hash on a color fails the shape check, and "the shape is
     // wrong" is a poor answer to a mistake this specific. Name it instead.
     if (preg_match('/^uk-(?:(?:sm|md|lg|xl|xxl)-)?([a-z]{2,4})--#([0-9a-fA-F]{3,8})$/', $class, $hashed)) {
       return ClassVerdict::invalid(
         $class,
-        'A colour is hex digits with no leading hash — 3b82f6, not #3b82f6.',
+        'A color is hex digits with no leading hash — 3b82f6, not #3b82f6.',
         sprintf('uk-%s--%s', $hashed[1], $hashed[2]),
       );
     }
@@ -232,7 +232,7 @@ final class ClassValidator implements ClassValidatorInterface {
         ? ClassVerdict::valid($class)
         : ClassVerdict::invalid(
             $class,
-            'A colour is hex digits with no leading hash — 3b82f6, not #3b82f6.',
+            'A color is hex digits with no leading hash — 3b82f6, not #3b82f6.',
             str_starts_with($value, '#')
               ? sprintf('uk-%s--%s', $utility->prefix, ltrim($value, '#'))
               : '',
@@ -348,7 +348,7 @@ final class ClassValidator implements ClassValidatorInterface {
     // AND THE WINNER HAS TO BE THE ONLY WINNER. The prefixes are two letters
     // wide, so "one edit away" is not distinctive: cr is one edit from ar, br,
     // gr and several more, and returning the first of those means confidently
-    // pointing at aspectRatio when someone typed a colour. MEASURED — that is
+    // pointing at aspectRatio when someone typed a color. MEASURED — that is
     // exactly what it did before this guard. A tie means we do not know, and
     // saying nothing is the honest answer.
     return $ties === 1 ? $best : '';

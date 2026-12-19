@@ -241,7 +241,7 @@ final class ChatSurface implements ChatSurfaceInterface {
     //    drupalSettings.ai_deepchat.toggle_state, but the only JS that reads a
     //    toggle_state is form-stream.js, which reads the OTHER block's
     //    drupalSettings.ai_chatbot. The sticky widget used for every
-    //    non-toolbar placement initialises purely from
+    //    non-toolbar placement initializes purely from
     //    localStorage.deepChatState_<chatId>, defaulting to closed when unset.
     //    So a first-time visitor gets a collapsed bubble, which is what is
     //    wanted; 'close' is kept because it states the intent and will take

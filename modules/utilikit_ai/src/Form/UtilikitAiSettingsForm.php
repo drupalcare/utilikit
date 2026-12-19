@@ -56,13 +56,13 @@ final class UtilikitAiSettingsForm extends ConfigFormBase {
     // PROTECTED AND NOT READONLY. Both halves are forced, and the second was
     // learned the hard way in the sibling module.
     //
-    // ConfigFormBase uses DependencySerializationTrait. The form is serialised
+    // ConfigFormBase uses DependencySerializationTrait. The form is serialized
     // into the form cache, and on wake the trait re-injects these from the
     // container. That rules out BOTH:
     //
     //   - `private`, which the trait cannot restore at all (drupal.org
     //     #3110266) — the next submit fatals on an unset property;
-    //   - `readonly`, which the trait cannot initialise either, because
+    //   - `readonly`, which the trait cannot initialize either, because
     //     __wakeup() lives in a PARENT class and PHP before 8.4 forbids
     //     writing a child's readonly property from there.
     //

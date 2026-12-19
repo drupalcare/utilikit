@@ -64,6 +64,9 @@ function sourceHash() {
 
 /**
  * Maps every CKEditor 5 import to the CKEDITOR global — core 12's function.
+ * @param root0
+ * @param root0.request
+ * @param callback
  */
 function ckeditorExternals({ request }, callback) {
   // Map all ckeditor5 imports to the CKEDITOR UMD global.
@@ -120,9 +123,8 @@ module.exports = (env, argv) => {
   });
 
   // Resolved only here, so a missing DLL manifest names the DLL build.
-  const manifest = require.resolve(
-    'ckeditor5/build/ckeditor5-dll.manifest.json',
-  );
+  const manifest =
+    require.resolve('ckeditor5/build/ckeditor5-dll.manifest.json');
 
   return [
     {

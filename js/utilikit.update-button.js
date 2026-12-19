@@ -173,11 +173,11 @@
       })
         .then((response) => {
           if (!response.ok) {
-            return response.text().then((text) => {
+            return response.text().then((body) => {
               try {
-                return JSON.parse(text);
+                return JSON.parse(body);
               } catch (e) {
-                console.error('Server error response:', text);
+                console.error('Server error response:', body);
                 throw new Error(`Server error: ${response.status}`);
               }
             });
@@ -207,7 +207,7 @@
             button.classList.remove('utilikit-updating');
 
             showUpdateMessage(
-              'System is busy. Please try again in a few moments.',
+              'System is busy. Try again in a few moments.',
               'error',
             );
           } else if (sanitizedData.status === 'success') {
@@ -283,15 +283,9 @@
       button.classList.remove('utilikit-updating');
 
       if (error.message.includes('Server error')) {
-        showUpdateMessage(
-          'Server error occurred. Please check the logs.',
-          'error',
-        );
+        showUpdateMessage('Server error occurred. Check the logs.', 'error');
       } else {
-        showUpdateMessage(
-          'Network error. Please check your connection.',
-          'error',
-        );
+        showUpdateMessage('Network error. Check your connection.', 'error');
       }
       console.error('UtiliKit update failed:', error);
     }

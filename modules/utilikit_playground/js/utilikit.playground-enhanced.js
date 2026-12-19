@@ -250,7 +250,7 @@
 
     wrapper.querySelectorAll('.color-swatch').forEach((swatch) => {
       swatch.addEventListener('click', function () {
-        const color = this.dataset.color;
+        const { color } = this.dataset;
         colorPicker.value = color;
         colorValue.value = color;
 
@@ -284,7 +284,7 @@
 
     viewportBtns.forEach((btn) => {
       btn.addEventListener('click', function () {
-        const viewport = this.dataset.viewport;
+        const { viewport } = this.dataset;
 
         viewportBtns.forEach((b) => b.classList.remove('active'));
         this.classList.add('active');
@@ -595,7 +595,7 @@
 
     // Which value grammar applies is decided by the prefix, not the value.
     // Without this, every value fell through to the numeric branch below and
-    // was given a 'px' suffix — so a colour read as "1e40afpx" and a keyword
+    // was given a 'px' suffix — so a color read as "1e40afpx" and a keyword
     // as "gridpx".
     const prefixMatch = className.match(/^uk-(?:[a-z]+-)?([a-z]+)--/);
     const key = prefixMatch ? prefixMatch[1] : '';
@@ -631,7 +631,7 @@
       'zi',
     ];
 
-    // Colours: "<hex>[-<alpha 0-100>][-h|f|a]".
+    // Colors: "<hex>[-<alpha 0-100>][-h|f|a]".
     if (COLOR_PREFIXES.includes(key)) {
       const bare = value.replace(/-(h|f|a)$/, '');
       const colorMatch = bare.match(

@@ -31,7 +31,7 @@ export default class UtilikitEditing extends Plugin {
    * @inheritdoc
    */
   init() {
-    const editor = this.editor;
+    const { editor } = this;
     const marker = editor.config.get('utilikit.marker') || 'utilikit';
 
     editor.model.schema.extend('$block', {

@@ -16,7 +16,7 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * WHY EACH REJECTION IS ASSERTED WITH ITS REASON. "Invalid" tells a model
  * nothing and it will try again with something equally wrong. The failures here
  * are specific — an unknown prefix, a keyword from CSS rather than from this
- * site's list, a colour with the hash left on — and each has an obvious repair.
+ * site's list, a color with the hash left on — and each has an obvious repair.
  * A test that only checked `valid === FALSE` would pass on a useless message.
  *
  * @group utilikit
@@ -110,9 +110,9 @@ final class ClassValidatorTest extends KernelTestBase {
   }
 
   /**
-   * A colour with the hash left on is corrected, not merely refused.
+   * A color with the hash left on is corrected, not merely refused.
    */
-  public function testHashedColourIsCorrected(): void {
+  public function testHashedColorIsCorrected(): void {
     $verdict = $this->validator->check('uk-bg--#3b82f6');
 
     self::assertFalse($verdict->valid);
@@ -257,7 +257,7 @@ final class ClassValidatorTest extends KernelTestBase {
    *
    * MEASURED 2026-09-05: "cr" is one edit from ar, br, gr and more, and the
    * validator answered "Use uk-ar--… instead" — aspect-ratio, for something
-   * that was plainly meant to be a colour. A suggestion nobody can trust is
+   * that was plainly meant to be a color. A suggestion nobody can trust is
    * worse than no suggestion, because it gets followed.
    */
   public function testAnAmbiguousNearMissSuggestsNothing(): void {

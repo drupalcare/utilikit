@@ -6,7 +6,7 @@
  * `.ckeditor5-toolbar-button-<toolbar item name>`, and leaves the icon to the
  * plugin's admin library as a background image — the same pattern as
  * core/modules/ckeditor5/css/alignment.admin.css. Without this rule the
- * "Available buttons" list shows a blank grey box.
+ * "Available buttons" list shows a blank gray box.
  *
  * The SVG is the same file the editor button imports (utilikitui.js), so the
  * admin icon and the editor icon cannot drift apart.

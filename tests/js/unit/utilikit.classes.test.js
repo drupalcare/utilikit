@@ -90,7 +90,7 @@ describe('UtiliKit Classes', () => {
     expect(Drupal.utilikit.applyRule).toHaveBeenCalledTimes(3);
 
     // Check that the correct classes were processed
-    const calls = Drupal.utilikit.applyRule.mock.calls;
+    const { calls } = Drupal.utilikit.applyRule.mock;
     const processedClasses = calls.map((call) => call[5]); // 6th argument is the full class name
     expect(processedClasses).toContain('uk-pd--20');
     expect(processedClasses).toContain('uk-mg--10');
@@ -108,7 +108,7 @@ describe('UtiliKit Classes', () => {
     expect(Drupal.utilikit.applyRule).toHaveBeenCalledTimes(3);
 
     // Check that all classes were processed
-    const calls = Drupal.utilikit.applyRule.mock.calls;
+    const { calls } = Drupal.utilikit.applyRule.mock;
     const processedClasses = calls.map((call) => call[5]); // 6th argument is the full class name
     expect(processedClasses).toContain('uk-pd--10');
     expect(processedClasses).toContain('uk-md-pd--20');

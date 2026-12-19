@@ -20,7 +20,7 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
  * eleven value grammars, and which grammar applies is not predictable from the
  * CSS property. `fw` (font-weight) takes a NUMBER here — `uk-fw--700` is right
  * and `uk-fw--bold` is not — while `ta` (text-align) takes a keyword and
- * nothing else. Asked for a colour a model writes `#3b82f6`, hash and all.
+ * nothing else. Asked for a color a model writes `#3b82f6`, hash and all.
  * Every one of those looks right, validates as markup, and produces nothing.
  *
  * An earlier version of this very docblock asserted that `fw` was a keyword

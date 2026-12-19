@@ -175,21 +175,21 @@
     for (let i = 0; i < codeBlockList.length; i += 1) {
       const codeBlock = codeBlockList[i];
       const pre = codeBlock.parentElement;
-      if (pre.querySelector('.code-copy-btn')) continue;
+      if (!pre.querySelector('.code-copy-btn')) {
+        pre.classList.add('has-copy-btn');
 
-      pre.classList.add('has-copy-btn');
+        const btn = document.createElement('button');
+        btn.className = 'code-copy-btn';
+        btn.textContent = 'Copy';
+        btn.type = 'button';
+        btn.setAttribute('aria-label', 'Copy code to clipboard');
+        pre.appendChild(btn);
 
-      const btn = document.createElement('button');
-      btn.className = 'code-copy-btn';
-      btn.textContent = 'Copy';
-      btn.type = 'button';
-      btn.setAttribute('aria-label', 'Copy code to clipboard');
-      pre.appendChild(btn);
-
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        copyText(codeBlock.textContent, btn);
-      });
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          copyText(codeBlock.textContent, btn);
+        });
+      }
     }
   }
 
@@ -200,23 +200,23 @@
     for (let i = 0; i < detailList.length; i += 1) {
       const detail = detailList[i];
       const summary = detail.querySelector('summary');
-      if (!summary) continue;
-
-      summary.addEventListener('click', () => {
-        if (detail.open) {
-          detail.style.maxHeight = `${detail.scrollHeight}px`;
-          requestAnimationFrame(() => {
-            detail.style.maxHeight = `${summary.scrollHeight}px`;
-          });
-        } else {
-          setTimeout(() => {
+      if (summary) {
+        summary.addEventListener('click', () => {
+          if (detail.open) {
             detail.style.maxHeight = `${detail.scrollHeight}px`;
+            requestAnimationFrame(() => {
+              detail.style.maxHeight = `${summary.scrollHeight}px`;
+            });
+          } else {
             setTimeout(() => {
-              detail.style.maxHeight = '';
-            }, 300);
-          }, 0);
-        }
-      });
+              detail.style.maxHeight = `${detail.scrollHeight}px`;
+              setTimeout(() => {
+                detail.style.maxHeight = '';
+              }, 300);
+            }, 0);
+          }
+        });
+      }
     }
   }
 

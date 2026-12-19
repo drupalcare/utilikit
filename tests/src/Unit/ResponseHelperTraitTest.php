@@ -208,12 +208,12 @@ class ResponseHelperTraitTest extends UnitTestCase {
     ], $content);
 
     // Test with custom retry time.
-    $response = $this->traitObject->createLockedResponsePublic('Please wait', 5);
+    $response = $this->traitObject->createLockedResponsePublic('Wait', 5);
 
     $content = json_decode($response->getContent(), TRUE);
     $this->assertEquals([
       'status' => 'locked',
-      'message' => 'Please wait',
+      'message' => 'Wait',
       'retry_after' => 5,
     ], $content);
   }

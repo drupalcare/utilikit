@@ -79,7 +79,7 @@
       Drupal.utilikit.initEnvironment(context || document);
     }
 
-    const state = Drupal.utilikit.state;
+    const { state } = Drupal.utilikit;
     const currentWidth = window.innerWidth;
     const currentBreakpoint = Drupal.utilikit.getBreakpoint();
 
@@ -185,7 +185,7 @@
       Drupal.utilikit.initEnvironment(context || document);
     }
 
-    const state = Drupal.utilikit.state;
+    const { state } = Drupal.utilikit;
 
     // Prevent duplicate listeners to avoid memory leaks and redundant processing
     if (state.resizeListenerAttached) {

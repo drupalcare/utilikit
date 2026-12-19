@@ -58,7 +58,7 @@ final class UtilikitCkeditorBuildSelectionTest extends KernelTestBase {
     self::assertCount(
       1,
       $umd + $dll,
-      'Core loads exactly one CKEditor 5 runtime this test recognises: ' . implode(', ', $coreFiles),
+      'Core loads exactly one CKEditor 5 runtime this test recognizes: ' . implode(', ', $coreFiles),
     );
 
     $library = $discovery->getLibraryByName('utilikit_ckeditor', 'utilikit_ckeditor');

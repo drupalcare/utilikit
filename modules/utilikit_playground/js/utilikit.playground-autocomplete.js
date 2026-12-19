@@ -411,7 +411,7 @@
 
     // Input event handler
     classInput.addEventListener('input', function (e) {
-      const value = e.target.value;
+      const { value } = e.target;
       const lastClass = value.split(' ').pop();
 
       // Only show suggestions if typing a utility class
@@ -542,6 +542,10 @@
           e.preventDefault();
           autocomplete.style.display = 'none';
           selectedIndex = -1;
+          break;
+
+        default:
+          // Other keys type into the field as usual.
           break;
       }
     });

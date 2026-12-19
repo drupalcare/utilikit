@@ -31,10 +31,10 @@ const SIDES = [
 ];
 
 /**
- * The states a colour class can carry, by suffix.
+ * The states a color class can carry, by suffix.
  *
  * Defined by UtilikitConstants::PSEUDO_STATE_MAP (h, f, a) and read by
- * UtilikitCssGenerator::parseColorWithAlpha(). Only COLOUR rules take one: on
+ * UtilikitCssGenerator::parseColorWithAlpha(). Only COLOR rules take one: on
  * any other rule a trailing "-h" is part of the value, not a state.
  */
 const STATES = {
@@ -44,16 +44,16 @@ const STATES = {
 };
 
 /**
- * A colour value split into colour, opacity and state.
+ * A color value split into color, opacity and state.
  *
  * The same grammar as UtilikitCssGenerator::parseColorWithAlpha(): a 6- or
  * 3-digit hex, an optional `-NN` opacity, an optional `-h|-f|-a` state.
  *
  * @param {string} value
- *   The value part of a colour class, side already removed.
+ *   The value part of a color class, side already removed.
  *
  * @return {{color: string, opacity: string, state: string}|null}
- *   The parts, or null when the value is not in the colour grammar.
+ *   The parts, or null when the value is not in the color grammar.
  */
 function parseColorValue(value) {
   const match = /^([0-9a-f]{6}|[0-9a-f]{3})(?:-(\d{1,3}))?(?:-([hfa]))?$/i.exec(
@@ -110,7 +110,7 @@ function optionText(u) {
  *   A utility.
  *
  * @return {string}
- *   'keyword' (pick from a list), 'color' (pick a colour) or 'text'.
+ *   'keyword' (pick from a list), 'color' (pick a color) or 'text'.
  */
 function valueKind(u) {
   if (u.isKeyword && Array.isArray(u.keywords) && u.keywords.length) {
@@ -178,7 +178,7 @@ function hint(u) {
   }
   if (kind === 'color') {
     return Drupal.t(
-      'Pick a colour, or type a hex code such as 3b82f6. Add -50 for 50% opacity.',
+      'Pick a color, or type a hex code such as 3b82f6. Add -50 for 50% opacity.',
     );
   }
   if (u.isOpacity) {
@@ -268,7 +268,7 @@ function normalizeValue(u, raw) {
  * @param {string} [parts.side]
  *   A side code, or empty for all sides.
  * @param {string} [parts.state]
- *   A colour state code (h, f, a), or empty. Only colour rules take one.
+ *   A color state code (h, f, a), or empty. Only color rules take one.
  *
  * @return {string}
  *   For example uk-md-pd--t-16px.
@@ -293,7 +293,7 @@ function compose({ prefix, value, breakpoint = '', side = '', state = '' }) {
  * @return {Object|null}
  *   {cls, prefix, breakpoint, side, value, state, color, opacity, utility}, or
  *   null when the class is not a UtiliKit utility this site knows. For a
- *   colour class `value` is the colour with its opacity ("3b82f6-50") and
+ *   color class `value` is the color with its opacity ("3b82f6-50") and
  *   `state` is kept apart, so editing from a chip and applying again writes
  *   the same class; `color` and `opacity` are empty for anything else.
  */
@@ -343,7 +343,7 @@ function parseClass(cls, byPrefix, breakpoints) {
 /**
  * The slot a class occupies: one utility, side, screen size and state.
  *
- * A hover colour and a plain colour are both meant to be there at once, so
+ * A hover color and a plain color are both meant to be there at once, so
  * the state is part of the slot.
  *
  * @param {Object} parsed

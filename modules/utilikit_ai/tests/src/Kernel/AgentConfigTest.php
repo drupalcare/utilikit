@@ -50,7 +50,7 @@ final class AgentConfigTest extends KernelTestBase {
     // place. apply_classes declares module_dependencies: ['utilikit', 'node'],
     // so without node installed the plugin manager does not offer it at all
     // and the agent's tool list silently loses its only writer. That is
-    // correct behaviour — the tool edits nodes — but a test environment that
+    // correct behavior — the tool edits nodes — but a test environment that
     // omits node reports it as drift.
     'node',
     'key',

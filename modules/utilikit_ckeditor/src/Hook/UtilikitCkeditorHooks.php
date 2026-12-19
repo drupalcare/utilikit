@@ -57,7 +57,7 @@ final class UtilikitCkeditorHooks {
    * on the cache rebuild every core update performs.
    *
    * @param array<string, mixed> $libraries
-   *   The libraries of $extension, before normalisation.
+   *   The libraries of $extension, before normalization.
    * @param string $extension
    *   The extension the libraries belong to.
    */

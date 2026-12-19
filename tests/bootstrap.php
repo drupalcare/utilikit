@@ -40,7 +40,7 @@ if (!defined('DRUPAL_ROOT')) {
 
   if (!$drupal_root_found) {
     throw new \RuntimeException(
-      'Could not find Drupal root directory. Please ensure this module is installed in a Drupal site. ' .
+      'Could not find Drupal root directory. Ensure this module is installed in a Drupal site. ' .
       'Searched in: ' . implode(', ', $drupal_root_candidates)
     );
   }
@@ -58,7 +58,7 @@ $autoloader_path = DRUPAL_ROOT . '/autoload.php';
 if (!file_exists($autoloader_path)) {
   throw new \RuntimeException(
     'Composer autoloader not found at: ' . $autoloader_path .
-    '. Please run "composer install" in the Drupal root.'
+    '. Run "composer install" in the Drupal root.'
   );
 }
 

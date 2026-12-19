@@ -196,7 +196,7 @@ class UtilikitAjaxController extends ControllerBase {
           '@ip' => $request->getClientIp(),
         ]);
         return $this->createErrorResponse(
-          'Rate limit exceeded. Please wait a moment.',
+          'Rate limit exceeded. Wait a moment.',
           429
         );
       }
@@ -388,7 +388,7 @@ class UtilikitAjaxController extends ControllerBase {
       ]);
 
       return $this->createErrorResponse(
-        'An error occurred while updating CSS. Please try again.',
+        'An error occurred while updating CSS. Try again.',
         500
       );
     }

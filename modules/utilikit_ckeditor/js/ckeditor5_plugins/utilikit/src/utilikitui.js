@@ -26,7 +26,7 @@ import model from './utilikitmodel';
  * list cannot express it. This offers the UTILITY from a list (that part is
  * finite and comes from the server, labelled and grouped by the rules
  * themselves) and asks for the VALUE with the control that suits it: a list of
- * the accepted words, a colour picker, or a field with an example and a help
+ * the accepted words, a color picker, or a field with an example and a help
  * line.
  *
  * WHAT THE PANEL LOOKS LIKE, top to bottom:
@@ -54,7 +54,7 @@ export default class UtilikitUI extends Plugin {
    * @inheritdoc
    */
   init() {
-    const editor = this.editor;
+    const { editor } = this;
     const config = editor.config.get('utilikit') || {};
 
     this._utilities = Array.isArray(config.utilities) ? config.utilities : [];
@@ -378,7 +378,7 @@ export default class UtilikitUI extends Plugin {
                     },
                     // Keyword utilities: the accepted words, nothing else.
                     select(ids.keyword, 'ck-utilikit-panel__keyword'),
-                    // Everything else: a text field; colours add a picker.
+                    // Everything else: a text field; colors add a picker.
                     {
                       tag: 'span',
                       attributes: {
@@ -391,7 +391,7 @@ export default class UtilikitUI extends Plugin {
                             id: ids.color,
                             type: 'color',
                             class: ['ck', 'ck-utilikit-panel__color'],
-                            'aria-label': Drupal.t('Pick a colour'),
+                            'aria-label': Drupal.t('Pick a color'),
                           },
                         },
                         {
@@ -644,7 +644,7 @@ export default class UtilikitUI extends Plugin {
       });
     };
 
-    // Keep the colour picker and the hex field saying the same thing.
+    // Keep the color picker and the hex field saying the same thing.
     function syncColorFromText() {
       const hex = valueEl.value.trim().replace(/^#/, '');
       if (/^[0-9a-f]{6}$/i.test(hex)) {

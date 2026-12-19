@@ -62,7 +62,7 @@ class UtilikitCssGenerator {
         '@count' => count($classes),
         '@limit' => UtilikitConstants::MAX_CLASSES_WARNING_THRESHOLD,
       ]);
-      throw new \RuntimeException('Too many utility classes to process. Please clean up unused classes.');
+      throw new \RuntimeException('Too many utility classes to process. Clean up unused classes.');
     }
 
     sort($classes);
@@ -594,7 +594,7 @@ class UtilikitCssGenerator {
     //
     // Returning NULL is the same answer the engine gives: no declaration at
     // all, rather than one the browser will discard. Inline is the default
-    // mode, so this aligns the other two with the behaviour most sites already
+    // mode, so this aligns the other two with the behavior most sites already
     // have.
     // Shorthand first, then validate — the same order the JavaScript engine
     // uses. `uk-jc--between` means `space-between`; without this step it
@@ -800,7 +800,7 @@ class UtilikitCssGenerator {
    *   The color value suffix (hex with optional alpha).
    *
    * @return array<string, mixed>|null
-   *   The generated colour declaration, or NULL if the colour is invalid.
+   *   The generated color declaration, or NULL if the color is invalid.
    */
   private function applyColorRule(array $rule, string $suffix): ?array {
     $result = $this->parseColorWithAlpha($suffix);

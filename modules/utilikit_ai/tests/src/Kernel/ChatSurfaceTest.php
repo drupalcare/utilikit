@@ -191,7 +191,7 @@ final class ChatSurfaceTest extends KernelTestBase {
    *
    * THE DRIFT TEST, and it is driven by the constant rather than by a copy of
    * it: each type in RICH_TEXT_FIELD_TYPES gets its own content type here, and
-   * all of them must be offered. A surface that recognised only the first —
+   * all of them must be offered. A surface that recognized only the first —
    * the obvious way for these two to drift apart — fails on the second, and
    * adding a type to the writer's list extends this test with no edit.
    *
@@ -248,7 +248,7 @@ final class ChatSurfaceTest extends KernelTestBase {
    * The surface, typed.
    *
    * The container returns `object`, so every property read off a decision was
-   * `mixed` and the assertions were testing types rather than behaviour.
+   * `mixed` and the assertions were testing types rather than behavior.
    *
    * @return \Drupal\utilikit_ai\Service\ChatSurfaceInterface
    *   The surface.

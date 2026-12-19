@@ -194,7 +194,7 @@
 
     async runSingleTest(testCase) {
       const testData = JSON.parse(testCase.dataset.test);
-      const testId = testCase.dataset.testId;
+      const { testId } = testCase.dataset;
 
       try {
         const previewEl = testCase.querySelector('.preview-element');
@@ -608,15 +608,15 @@
       for (let i = 0; i < nameList.length; i += 1) {
         const [name, s] = nameList[i];
         const tested = s.passed + s.failed;
-        if (tested === 0) continue;
-        const badge = this.container.querySelector(
-          `[data-group-badge="${name}"]`,
-        );
-        if (!badge) continue;
-        badge.textContent = `${s.passed}/${tested}`;
-        badge.className = `utilikit-test-group__badge ${
-          s.failed > 0 ? 'is-fail' : 'is-pass'
-        }`;
+        const badge =
+          tested > 0 &&
+          this.container.querySelector(`[data-group-badge="${name}"]`);
+        if (badge) {
+          badge.textContent = `${s.passed}/${tested}`;
+          badge.className = `utilikit-test-group__badge ${
+            s.failed > 0 ? 'is-fail' : 'is-pass'
+          }`;
+        }
       }
     }
 
