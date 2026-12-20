@@ -190,7 +190,7 @@
           const sanitizedData = sanitizeServerResponse(data);
 
           if (sanitizedData.status === 'locked' && retryCount < maxRetries) {
-            retryCount++;
+            retryCount += 1;
 
             showUpdateMessage(
               `System busy (attempt ${retryCount}/${maxRetries}). Retrying...`,

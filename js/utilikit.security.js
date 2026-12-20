@@ -1,7 +1,5 @@
 /**
  * @param {Object} Drupal The Drupal global object.
- * @param {Function} once The core once() function for one-time element processing.
- * @param {Object} drupalSettings The settings passed from the server.
  * @file
  * UtiliKit Security Framework and XSS Prevention System.
  *
@@ -27,7 +25,7 @@
  * @see utilikit.reference.js for secure copy functionality
  */
 
-(function utilikitSecurityModule(Drupal, once, drupalSettings) {
+(function utilikitSecurityModule(Drupal) {
   Drupal.utilikit = Drupal.utilikit || {};
 
   /**
@@ -457,8 +455,6 @@
 
 /**
  * @param {Object} Drupal The Drupal global object.
- * @param {Function} once The core once() function for one-time element processing.
- * @param {Object} drupalSettings The settings passed from the server.
  * @file
  * Security Patches for Existing UtiliKit Functions.
  *
@@ -467,7 +463,7 @@
  * These patches wrap existing functionality with security checks without
  * breaking the original API.
  */
-(function utilikitSecurityPatches(Drupal, once, drupalSettings) {
+(function utilikitSecurityPatches(Drupal) {
   /**
    * Security patch for UtiliKit Reference page behavior.
    *

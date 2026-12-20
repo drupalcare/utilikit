@@ -66,9 +66,6 @@
      * @param {Document|Element} context
      *   The DOM context being processed. Typically, the document on page load
      *   or a specific container after AJAX operations.
-     * @param {Object} settings
-     *   Drupal settings object containing configuration and runtime data.
-     *   Includes drupalSettings.utilikit with UtiliKit-specific configuration.
      *
      * @example
      * // Automatically called by Drupal's behavior system
@@ -78,7 +75,7 @@
      * // Can be manually triggered for specific contexts
      * Drupal.behaviors.utilikitEngine.attach(container, drupalSettings);
      */
-    attach(context, settings) {
+    attach(context) {
       // Perform one-time initialization if not already done
       if (!Drupal.utilikit.initialized) {
         this.initialize();
@@ -209,7 +206,7 @@
               null,
               'warn',
             );
-            invalidCount++;
+            invalidCount += 1;
             return;
           }
 
@@ -232,7 +229,7 @@
               null,
               'warn',
             );
-            invalidCount++;
+            invalidCount += 1;
           }
         });
       });

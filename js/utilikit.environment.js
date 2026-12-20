@@ -293,11 +293,6 @@
    * appropriate checks to prevent duplicate initialization while allowing
    * for state updates and reconfiguration as needed.
    *
-   * @param {Document|Element} context
-   *   The DOM context for environment initialization. Typically the
-   *   document object for full page setup, or a specific container
-   *   for scoped initialization after AJAX operations.
-   *
    * @example
    * // Initialize environment for entire document
    * Drupal.utilikit.initEnvironment(document);
@@ -312,7 +307,7 @@
    * // Update drupalSettings.utilikit configuration, then:
    * Drupal.utilikit.initEnvironment(document);
    */
-  Drupal.utilikit.initEnvironment = function initEnvironment(context) {
+  Drupal.utilikit.initEnvironment = function initEnvironment() {
     // Initialize or validate core state management object
     if (!Drupal.utilikit.state || !Drupal.utilikit.state.initialized) {
       Drupal.utilikit.state = {

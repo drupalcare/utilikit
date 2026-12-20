@@ -1,7 +1,6 @@
 /**
  * @param {Object} Drupal The Drupal global object.
  * @param {Function} once The core once() function for one-time element processing.
- * @param {Object} drupalSettings The settings passed from the server.
  * @file
  * Enhanced UtiliKit Playground functionality.
  *
@@ -10,7 +9,7 @@
  * helpers, and comprehensive style inspection tools.
  */
 
-(function utilikitPlaygroundEnhancedModule(Drupal, once, drupalSettings) {
+(function utilikitPlaygroundEnhancedModule(Drupal, once) {
   /**
    * Preset examples configuration.
    */
@@ -136,7 +135,7 @@
   };
 
   Drupal.behaviors.utilikitPlaygroundEnhanced = {
-    attach(context, settings) {
+    attach(context) {
       once(
         'utilikit-playground-enhanced',
         '.utilikit-playground-wrapper',
@@ -299,9 +298,8 @@
 
   /**
    * Responsive class converter input handler.
-   * @param {HTMLElement} wrapper The playground wrapper element.
    */
-  function initResponsiveConverter(wrapper) {
+  function initResponsiveConverter() {
     /**
      * Builds one row of the responsive-variant list.
      *
@@ -418,9 +416,8 @@
 
   /**
    * Style inspector update on form submit.
-   * @param {HTMLElement} wrapper The playground wrapper element.
    */
-  function enhanceFormSubmit(wrapper) {
+  function enhanceFormSubmit() {
     const form = document.getElementById('utilikit-preview-form');
     const renderedHtml = document.getElementById('utilikit-rendered-html');
 
@@ -583,7 +580,7 @@
     const parts = className.split('--');
     if (parts.length !== 2) return 'Custom style';
 
-    const [prefix, value] = parts;
+    const [, value] = parts;
     const prop = getPropertyName(className);
 
     // Detect pseudo-state suffix (-h, -f, -a) on color values.

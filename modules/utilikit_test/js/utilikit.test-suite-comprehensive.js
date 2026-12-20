@@ -265,7 +265,7 @@
           );
         }
       } catch (error) {
-        this.failedTests++;
+        this.failedTests += 1;
         UtilikitTestRunner.updateTestRow(testCase, {
           passed: false,
           actual: `Error: ${error.message}`,
@@ -740,11 +740,11 @@
         }
         links.forEach((link) => {
           if (link.sheet) {
-            pending--;
+            pending -= 1;
             if (!pending) resolve();
           } else {
             const done = () => {
-              pending--;
+              pending -= 1;
               if (!pending) resolve();
             };
             link.addEventListener('load', done);

@@ -1,7 +1,5 @@
 /**
  * @param {Object} Drupal The Drupal global object.
- * @param {Function} once The core once() function for one-time element processing.
- * @param {Object} drupalSettings The settings passed from the server.
  * @file
  * Responsive breakpoint handling and window resize optimization for UtiliKit.
  *
@@ -32,7 +30,7 @@
  * - Handles orientation change events for mobile optimization
  * - Compatible with UtiliKit's core functionality requirements
  */
-(function utilikitResizeModule(Drupal, once, drupalSettings) {
+(function utilikitResizeModule(Drupal) {
   // Ensure UtiliKit namespace exists for resize functionality
   Drupal.utilikit = Drupal.utilikit || {};
 

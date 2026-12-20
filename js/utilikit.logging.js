@@ -1,7 +1,5 @@
 /**
  * @param {Object} Drupal The Drupal global object.
- * @param {Function} once The core once() function for one-time element processing.
- * @param {Object} drupalSettings The settings passed from the server.
  * @file
  * UtiliKit Enhanced Logging and Development Debugging System.
  *
@@ -33,7 +31,7 @@
  * @see utilikit.behavior.js for core logging integration
  * @see utilikit.helpers.js for base logging infrastructure
  */
-(function utilikitLoggingModule(Drupal, once, drupalSettings) {
+(function utilikitLoggingModule(Drupal) {
   // Ensure UtiliKit namespace exists for logging functionality
   Drupal.utilikit = Drupal.utilikit || {};
 

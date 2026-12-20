@@ -161,7 +161,7 @@
       // Handle repeat() with no arguments after it
       if (token === 'repeat' && i + 1 >= tokens.length) {
         parsed.push('repeat(/* missing args */)');
-        i++;
+        i += 1;
       }
       // Handle repeat() function parsing
       else if (token === 'repeat') {
@@ -198,7 +198,7 @@
           value = value.replace('pr', '%');
 
           parsed.push(`repeat(${count}, ${value})`);
-          i++;
+          i += 1;
         } else {
           parsed.push(`repeat(${count}, /* missing value */)`);
         }
@@ -217,7 +217,7 @@
           i += 3;
         } else {
           parsed.push('minmax(/* missing args */)');
-          i++;
+          i += 1;
         }
       }
       // Handle fit-content() function (abbreviated as 'fitc')
@@ -230,7 +230,7 @@
           i += 2;
         } else {
           parsed.push('fit-content(/* missing args */)');
-          i++;
+          i += 1;
         }
       }
       // Handle regular values (dimensions, fractions, keywords)
@@ -246,7 +246,7 @@
         }
 
         parsed.push(value);
-        i++;
+        i += 1;
       }
     }
 

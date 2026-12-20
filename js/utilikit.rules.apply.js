@@ -44,8 +44,6 @@
    *   The value suffix from the class (e.g., "t-24", "r-auto").
    * @param {Set} utiliKitProperties
    *   Set tracking modified CSS property names for cleanup.
-   * @param {string} className
-   *   The complete utility class name for error reporting.
    *
    * @return {boolean}
    *   TRUE if the rule was successfully applied, FALSE otherwise.
@@ -56,7 +54,6 @@
     prefix,
     suffix,
     utiliKitProperties,
-    className,
   ) {
     if (!rule.sides) return false;
 
@@ -165,8 +162,6 @@
    *   The hyphen-separated values (e.g., "12-24", "8-16-24-32").
    * @param {Set} utiliKitProperties
    *   Set tracking modified CSS properties for cleanup.
-   * @param {string} className
-   *   The complete utility class name for error reporting.
    *
    * @return {boolean}
    *   TRUE if the shorthand rule was applied, FALSE otherwise.
@@ -177,7 +172,6 @@
     prefix,
     suffix,
     utiliKitProperties,
-    className,
   ) {
     if (!['pd', 'mg', 'bw', 'br'].includes(prefix)) return false;
     if (suffix.match(/^(t|r|b|l)-/)) return false;
@@ -304,8 +298,6 @@
    *   The keyword value to apply (e.g., "flex", "absolute", "center").
    * @param {Set} utiliKitProperties
    *   Set tracking modified CSS properties for cleanup.
-   * @param {string} className
-   *   The complete utility class name for error reporting.
    *
    * @return {boolean}
    *   TRUE if the keyword rule was applied, FALSE otherwise.
@@ -338,7 +330,6 @@
     rule,
     suffix,
     utiliKitProperties,
-    className,
   ) {
     if (!rule.isKeyword) return false;
     const match = suffix.match(/^([\w-]+)$/);
@@ -388,8 +379,6 @@
    *   The numeric value for the transform (e.g., "90", "45d5").
    * @param {Set} utiliKitProperties
    *   Set tracking modified CSS properties for cleanup.
-   * @param {string} className
-   *   The complete utility class name for error reporting.
    *
    * @return {boolean}
    *   TRUE if the transform was applied, FALSE otherwise.
@@ -399,7 +388,6 @@
     rule,
     suffix,
     utiliKitProperties,
-    className,
   ) {
     if (!rule.isTransform) return false;
 
@@ -444,8 +432,6 @@
    *   The gap values from the class name.
    * @param {Set} utiliKitProperties
    *   Set tracking modified CSS properties for cleanup.
-   * @param {string} className
-   *   The complete utility class name for error reporting.
    *
    * @return {boolean}
    *   TRUE if the gap was applied successfully, FALSE otherwise.
@@ -456,7 +442,6 @@
     prefix,
     suffix,
     utiliKitProperties,
-    className,
   ) {
     if (prefix !== 'gp') return false;
 
@@ -519,8 +504,6 @@
    *   The value portion of the utility class.
    * @param {Set} utiliKitProperties
    *   Set tracking modified CSS properties for cleanup.
-   * @param {string} className
-   *   The complete utility class name for error reporting.
    *
    * @return {boolean}
    *   TRUE if the style was applied, FALSE if invalid format.
@@ -531,7 +514,6 @@
     prefix,
     suffix,
     utiliKitProperties,
-    className,
   ) {
     // Handle opacity: integer 0–100 → decimal 0–1
     if (rule.isOpacity) {
@@ -633,8 +615,6 @@
    *   The color value portion of the utility class.
    * @param {Set} utiliKitProperties
    *   Set tracking modified CSS properties for cleanup.
-   * @param {string} className
-   *   The complete utility class name for error reporting.
    *
    * @return {boolean}
    *   TRUE if the color was applied, FALSE if invalid format.
@@ -644,7 +624,6 @@
     rule,
     suffix,
     utiliKitProperties,
-    className,
   ) {
     if (!rule.isColor) return false;
     const color = Drupal.utilikit.parseColorWithAlpha(suffix);
@@ -671,8 +650,6 @@
    *   The numeric value with 'fr' suffix.
    * @param {Set} utiliKitProperties
    *   Set tracking modified CSS properties for cleanup.
-   * @param {string} className
-   *   The complete utility class name for error reporting.
    *
    * @return {boolean}
    *   TRUE if the fractional value was applied, FALSE otherwise.
@@ -682,7 +659,6 @@
     rule,
     suffix,
     utiliKitProperties,
-    className,
   ) {
     if (!rule.isFractional) return false;
     const match = suffix.match(/^(\d+)fr$/);
@@ -707,8 +683,6 @@
    *   The range value in "start-end" format.
    * @param {Set} utiliKitProperties
    *   Set tracking modified CSS properties for cleanup.
-   * @param {string} className
-   *   The complete utility class name for error reporting.
    *
    * @return {boolean}
    *   TRUE if the range was applied, FALSE otherwise.
@@ -718,7 +692,6 @@
     rule,
     suffix,
     utiliKitProperties,
-    className,
   ) {
     if (!rule.isRange) return false;
     const match = suffix.match(/^(\d+)-(\d+)$/);

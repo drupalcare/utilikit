@@ -397,10 +397,8 @@
    * Sets up input monitoring, suggestion generation, keyboard navigation,
    * and selection handling for UtiliKit class autocomplete.
    *
-   * @param {Element} wrapper
-   *   The playground wrapper element containing autocomplete controls.
    */
-  function initAutocomplete(wrapper) {
+  function initAutocomplete() {
     const classInput = document.getElementById('utilikit-class-input');
     const autocomplete = document.getElementById('class-autocomplete');
 
@@ -581,7 +579,7 @@
    *   Attaches autocomplete functionality to playground wrapper elements.
    */
   Drupal.behaviors.utilikitPlaygroundAutocomplete = {
-    attach(context, settings) {
+    attach(context) {
       once(
         'utilikit-playground-autocomplete',
         '.utilikit-playground-wrapper',

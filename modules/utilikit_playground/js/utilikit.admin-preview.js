@@ -1,7 +1,6 @@
 /**
  * @param {Object} Drupal The Drupal global object.
  * @param {Function} once The core once() function for one-time element processing.
- * @param {Object} drupalSettings The settings passed from the server.
  * @file
  * UtiliKit Admin Preview functionality for Drupal administration.
  *
@@ -14,7 +13,7 @@
  * Developer: Alaa Haddad https://www.alaahaddad.com.
  */
 
-(function utilikitAdminPreviewModule(Drupal, once, drupalSettings) {
+(function utilikitAdminPreviewModule(Drupal, once) {
   Drupal.utilikit = Drupal.utilikit || {};
 
   /**

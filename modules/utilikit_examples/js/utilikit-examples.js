@@ -1,7 +1,6 @@
 /**
  * @param {Object} Drupal The Drupal global object.
  * @param {Function} once The core once() function for one-time element processing.
- * @param {Object} drupalSettings The settings passed from the server.
  * @file
  * UtiliKit Examples JavaScript behavior.
  *
@@ -10,7 +9,7 @@
  * of global settings to ensure examples display correctly.
  */
 
-(function utilikitExamplesModule(Drupal, once, drupalSettings) {
+(function utilikitExamplesModule(Drupal, once) {
   /**
    * UtiliKit Examples behavior.
    *
@@ -32,12 +31,10 @@
      *
      * @param {HTMLElement} context
      *   The DOM element context to search within for UtiliKit elements.
-     * @param {object} settings
-     *   Drupal settings object containing configuration data.
      *
      * @return {void}
      */
-    attach(context, settings) {
+    attach(context) {
       // Always use inline mode regardless of global settings
       const elements = once('utilikit-examples', '.utilikit', context);
 
