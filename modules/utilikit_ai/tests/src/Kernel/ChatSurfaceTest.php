@@ -207,6 +207,12 @@ final class ChatSurfaceTest extends KernelTestBase {
     // text_with_summary was removed from core in Drupal 12, so a field of that
     // type cannot be created there; the writer still lists it for Drupal 11.
     // Test every listed type the running core can actually create.
+    // Drupal 11.5 moved text_with_summary, with its config schema, into the
+    // deprecated text_with_summary module; without it the field config fails
+    // the schema check. See https://www.drupal.org/node/3568381.
+    if ($this->container->get('extension.list.module')->exists('text_with_summary')) {
+      $this->enableModules(['text_with_summary']);
+    }
     $fieldTypes = $this->container->get('plugin.manager.field.field_type');
     $creatable = array_filter(
       ClassApplierInterface::RICH_TEXT_FIELD_TYPES,
