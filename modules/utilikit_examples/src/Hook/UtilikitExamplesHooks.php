@@ -10,6 +10,10 @@ use Drupal\Core\Hook\Attribute\Hook;
  */
 class UtilikitExamplesHooks {
 
+  public function __construct(
+    private readonly RouteMatchInterface $routeMatch,
+  ) {}
+
   /**
    * Implements hook_help().
    *
@@ -63,7 +67,7 @@ class UtilikitExamplesHooks {
    */
   #[Hook('page_attachments')]
   public function pageAttachments(array &$attachments): void {
-    if (\Drupal::routeMatch()->getRouteName() !== 'utilikit_examples.page') {
+    if ($this->routeMatch->getRouteName() !== 'utilikit_examples.page') {
       return;
     }
     _utilikit_attach_inline_settings($attachments, 'utilikit_examples/utilikit.examples');

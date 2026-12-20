@@ -111,9 +111,6 @@ parameters:
       identifier: globalDrupalDependencyInjection.useDependencyInjection
       path: src/Hook/UtilikitHooks.php
     -
-      identifier: globalDrupalDependencyInjection.useDependencyInjection
-      path: modules/*/src/Hook/*.php
-    -
       identifier: missingType.parameter
       path: src/Hook/UtilikitHooks.php
     -
