@@ -87,8 +87,8 @@ final class UtilikitRulesSingleSourceTest extends UnitTestCase {
    * No JavaScript file declares a rule of its own.
    *
    * This is the whole point: PHP declares the rules, and
-   * UtilikitHooks::jsSettingsAlter() publishes them. A second declaration anywhere
-   * is the defect, whether or not it currently agrees.
+   * UtilikitHooks::jsSettingsAlter() publishes them. A second declaration
+   * anywhere is the defect, whether or not it currently agrees.
    */
   public function testNoJavaScriptFileDeclaresRules(): void {
     $files = $this->javascriptFiles();
