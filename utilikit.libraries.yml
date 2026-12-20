@@ -214,12 +214,14 @@ utilikit.debug:
 
 # Dynamic CSS file for static rendering mode
 # File path is replaced dynamically via hook_library_info_alter()
-# Weight 999 ensures utility classes load LAST, overriding any other styles
+# UtilikitHooks::cssAlter() puts the generated file in the theme group with
+# weight 999, so utility classes load LAST. A CSS weight here is deprecated
+# in Drupal 11.5 (https://www.drupal.org/node/3467489).
 utilikit.static.css:
   css:
     theme:
       # Placeholder - actual file added via hook_library_info_alter()
-      css/utilikit-static-placeholder.css: { weight: 999 }
+      css/utilikit-static-placeholder.css: {}
 
 # =============================================================================
 # CUSTOM LIBRARY FOR SETTINGS FORM

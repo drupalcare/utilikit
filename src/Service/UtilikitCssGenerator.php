@@ -57,6 +57,10 @@ class UtilikitCssGenerator {
     // Remove duplicates.
     $classes = array_unique($classes);
 
+    // Keep only valid utility classes before the limit is applied, so entries
+    // that would never produce CSS cannot count against it.
+    $classes = array_filter($classes, fn (string $class): bool => $this->contentScanner->isValidUtilityClass($class));
+
     if (count($classes) > UtilikitConstants::MAX_CLASSES_WARNING_THRESHOLD) {
       $this->logger->error('Class count exceeds hard limit: @count > @limit', [
         '@count' => count($classes),

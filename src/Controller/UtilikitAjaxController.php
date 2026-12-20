@@ -221,9 +221,13 @@ class UtilikitAjaxController extends ControllerBase {
         return $this->createErrorResponse('Request data must be an object.', 400);
       }
 
-      // Determine rendering mode from request or configuration.
+      // The rendering mode always comes from the site configuration. A mode
+      // sent in the request is ignored: the update button sends the mode the
+      // page was rendered with, which is this setting or the inline fallback
+      // used when the static file is missing, and neither needs to override
+      // what the site is configured to store.
       $config = $this->config('utilikit.settings');
-      $mode = $data['mode'] ?? $config->get('rendering_mode') ?? 'inline';
+      $mode = $config->get('rendering_mode') ?? 'inline';
 
       if (!in_array($mode, ['inline', 'static', 'head'], TRUE)) {
         return $this->createErrorResponse('Invalid rendering mode.', 400);
@@ -321,11 +325,14 @@ class UtilikitAjaxController extends ControllerBase {
           );
         }
 
-        // Add any new classes from the request to known classes (static mode).
-        if (!empty($data['classes'])) {
+        // Add any new valid classes from the request to known classes (static
+        // mode). Only classes that pass the content scanner are stored, as in
+        // head mode and the queue.
+        $validClasses = array_values($this->serviceProvider->getContentScanner()->validateUtilityClasses($data['classes']));
+        if (!empty($validClasses)) {
           $stateManager = $this->serviceProvider->getStateManager();
           $beforeCount = count($stateManager->getKnownClasses());
-          $stateManager->addKnownClasses($data['classes']);
+          $stateManager->addKnownClasses($validClasses);
           $afterCount = count($stateManager->getKnownClasses());
 
           if ($afterCount > $beforeCount) {
@@ -428,7 +435,14 @@ class UtilikitAjaxController extends ControllerBase {
       }
 
       try {
-        $stateManager->addKnownClasses($item->data['classes']);
+        // Re-validate queued classes: the queue is a storage boundary, and the
+        // cron worker applies the same check before it stores anything.
+        $queuedClasses = $item->data['classes'] ?? [];
+        $queuedClasses = is_array($queuedClasses) ? array_filter($queuedClasses, 'is_string') : [];
+        $validClasses = array_values($this->serviceProvider->getContentScanner()->validateUtilityClasses($queuedClasses));
+        if (!empty($validClasses)) {
+          $stateManager->addKnownClasses($validClasses);
+        }
         $queue->deleteItem($item);
         $processed++;
       }

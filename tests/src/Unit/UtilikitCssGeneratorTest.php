@@ -254,4 +254,33 @@ final class UtilikitCssGeneratorTest extends UnitTestCase {
     $this->cssGenerator->generateCssFromClasses($classes);
   }
 
+  /**
+   * Tests invalid classes do not count against the class limit.
+   *
+   * @covers ::generateCssFromClasses
+   */
+  public function testGenerateCssFromClassesLimitCountsOnlyValidClasses(): void {
+    $classes = ['uk-pd--10'];
+    $limit = UtilikitConstants::MAX_CLASSES_WARNING_THRESHOLD + 1;
+
+    for ($i = 0; $i < $limit; $i++) {
+      $classes[] = 'invalid-' . $i;
+    }
+
+    $this->contentScanner
+      ->method('isValidUtilityClass')
+      ->willReturnCallback(static function (string $class): bool {
+        return $class === 'uk-pd--10';
+      });
+
+    $this->cache
+      ->method('get')
+      ->willReturn(FALSE);
+
+    $css = $this->cssGenerator->generateCssFromClasses($classes);
+
+    $this->assertStringContainsString('.uk-pd--10', $css);
+    $this->assertStringNotContainsString('invalid-', $css);
+  }
+
 }

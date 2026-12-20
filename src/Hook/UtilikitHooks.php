@@ -289,8 +289,9 @@ class UtilikitHooks {
     // Replace placeholder with actual generated file.
     if (isset($libraries['utilikit.static.css']['css']['theme'])) {
       unset($libraries['utilikit.static.css']['css']['theme']['css/utilikit-static-placeholder.css']);
+      // No weight here: a library CSS weight is deprecated in Drupal 11.5
+      // (https://www.drupal.org/node/3467489); cssAlter() sets the order.
       $libraries['utilikit.static.css']['css']['theme'][$css_url] = [
-        'weight' => 999,
         'preprocess' => TRUE,
       ];
     }

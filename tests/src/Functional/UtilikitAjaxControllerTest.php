@@ -6,6 +6,7 @@ namespace Drupal\Tests\utilikit\Functional;
 
 use Drupal\user\Entity\Role;
 use Drupal\user\RoleInterface;
+use Drupal\utilikit\Service\UtilikitConstants;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
@@ -124,6 +125,13 @@ class UtilikitAjaxControllerTest extends UtilikitFunctionalTestBase {
    * Tests updateCss accepts a POST carrying core's X-CSRF-Token header.
    */
   public function testUpdateCssHeaderToken(): void {
+    // The endpoint reads the rendering mode from the site setting only, so
+    // the site is set to inline mode: the request then needs no classes and
+    // the 200 below proves the token check alone.
+    $this->config('utilikit.settings')
+      ->set('rendering_mode', 'inline')
+      ->save();
+
     $this->drupalLogin($this->webUser);
 
     // Valid header token from core's session token route: allowed.
@@ -203,6 +211,93 @@ class UtilikitAjaxControllerTest extends UtilikitFunctionalTestBase {
   public function testRenderButtonAnonymous(): void {
     $this->drupalGet('/utilikit/render-button');
     $this->assertSession()->statusCodeEquals(403);
+  }
+
+  /**
+   * Tests static mode stores only classes that pass validation.
+   */
+  public function testUpdateCssStaticModeStoresOnlyValidClasses(): void {
+    $this->drupalLogin($this->webUser);
+
+    $invalid = [
+      'uk-zz--10',
+      'uk-pd--10' . str_repeat('0', UtilikitConstants::MAX_CLASS_NAME_LENGTH),
+      'not-utilikit',
+    ];
+    $this->drupalPostJson('/utilikit/update-css', [
+      'mode' => 'static',
+      'classes' => array_merge(['uk-pd--10'], $invalid),
+    ], [
+      'X-Requested-With' => 'XMLHttpRequest',
+      'X-CSRF-Token' => $this->getSessionToken(),
+    ]);
+    $this->assertSame(200, $this->getLastJsonResponseStatusCode());
+
+    $known = $this->getKnownClasses();
+    $this->assertContains('uk-pd--10', $known);
+    foreach ($invalid as $class) {
+      $this->assertNotContains($class, $known);
+    }
+  }
+
+  /**
+   * Tests the request cannot choose a rendering mode the site does not use.
+   */
+  public function testUpdateCssIgnoresRequestedMode(): void {
+    $this->config('utilikit.settings')
+      ->set('rendering_mode', 'inline')
+      ->save();
+    $this->drupalLogin($this->webUser);
+
+    $this->drupalPostJson('/utilikit/update-css', [
+      'mode' => 'static',
+      'classes' => ['uk-pd--10'],
+    ], [
+      'X-Requested-With' => 'XMLHttpRequest',
+      'X-CSRF-Token' => $this->getSessionToken(),
+    ]);
+    $this->assertSame(200, $this->getLastJsonResponseStatusCode());
+
+    // Inline mode stores nothing, whatever mode the request names.
+    $this->assertSame([], $this->getKnownClasses());
+  }
+
+  /**
+   * Tests queued items are validated again when the endpoint drains them.
+   */
+  public function testUpdateCssQueueDrainStoresOnlyValidClasses(): void {
+    $this->container->get('queue')
+      ->get(UtilikitConstants::QUEUE_CSS_PROCESSOR)
+      ->createItem([
+        'classes' => ['uk-mg--10', 'uk-zz--10', 'not-utilikit'],
+        'timestamp' => 0,
+      ]);
+
+    $this->drupalLogin($this->webUser);
+    $this->drupalPostJson('/utilikit/update-css', [
+      'classes' => ['uk-pd--10'],
+    ], [
+      'X-Requested-With' => 'XMLHttpRequest',
+      'X-CSRF-Token' => $this->getSessionToken(),
+    ]);
+    $this->assertSame(200, $this->getLastJsonResponseStatusCode());
+
+    $known = $this->getKnownClasses();
+    $this->assertContains('uk-mg--10', $known);
+    $this->assertNotContains('uk-zz--10', $known);
+    $this->assertNotContains('not-utilikit', $known);
+  }
+
+  /**
+   * Reads the stored known classes, bypassing the state cache.
+   *
+   * @return array
+   *   The known utility classes in state.
+   */
+  protected function getKnownClasses(): array {
+    $state = $this->container->get('state');
+    $state->resetCache();
+    return $state->get(UtilikitConstants::STATE_KNOWN_CLASSES, []);
   }
 
   /**
