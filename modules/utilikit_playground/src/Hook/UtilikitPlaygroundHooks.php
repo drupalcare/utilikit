@@ -4,6 +4,7 @@ namespace Drupal\utilikit_playground\Hook;
 
 use Drupal\Core\Routing\RouteMatchInterface;
 use Drupal\Core\Hook\Attribute\Hook;
+use Drupal\utilikit\Hook\UtilikitHooks;
 
 /**
  * Hook implementations for utilikit_playground.
@@ -22,7 +23,7 @@ class UtilikitPlaygroundHooks {
   #[Hook('help')]
   public function help(string $route_name, RouteMatchInterface $route_match): ?string {
     if ($route_name === 'help.page.playground_help') {
-      return _utilikit_helper_render_readme();
+      return UtilikitHooks::renderReadme();
     }
     return NULL;
   }
@@ -51,14 +52,14 @@ class UtilikitPlaygroundHooks {
    * Forces inline rendering mode for playground pages for immediate
    * visual feedback during utility class experimentation.
    *
-   * @see _utilikit_attach_inline_settings()
+   * @see \Drupal\utilikit\Hook\UtilikitHooks::attachInlineSettings()
    */
   #[Hook('page_attachments')]
   public function pageAttachments(array &$attachments): void {
     if ($this->routeMatch->getRouteName() !== 'utilikit_playground.page') {
       return;
     }
-    _utilikit_attach_inline_settings($attachments, 'utilikit_playground/playground');
+    UtilikitHooks::attachInlineSettings($attachments, 'utilikit_playground/playground');
   }
 
 }

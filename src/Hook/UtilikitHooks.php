@@ -2,9 +2,12 @@
 
 namespace Drupal\utilikit\Hook;
 
+use Drupal\Core\Asset\AttachedAssetsInterface;
 use Drupal\Core\Entity\FieldableEntityInterface;
 use Drupal\Core\Entity\EntityInterface;
+use Drupal\node\NodeInterface;
 use Drupal\utilikit\Service\UtilikitConstants;
+use Drupal\utilikit\Service\UtilikitRules;
 use Drupal\Core\Routing\RouteMatchInterface;
 use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
@@ -24,7 +27,7 @@ class UtilikitHooks {
   #[Hook('help')]
   public function help(string $route_name, RouteMatchInterface $route_match): ?string {
     if ($route_name === 'help.page.utilikit') {
-      return _utilikit_helper_render_readme();
+      return self::renderReadme();
     }
     return NULL;
   }
@@ -56,7 +59,7 @@ class UtilikitHooks {
       'scope_content_types' => (bool) $config->get('scope_content_types'),
       'enabled_content_types' => $config->get('enabled_content_types') ?? [],
     ];
-    if (!utilikit_should_apply($settings)) {
+    if (!$this->shouldApply($settings)) {
       return;
     }
     $activeBreakpoints = array_keys(array_filter($config->get('active_breakpoints') ?? UtilikitConstants::DEFAULT_BREAKPOINTS));
@@ -222,14 +225,14 @@ class UtilikitHooks {
         return;
       }
       try {
-        utilikit_update_classes($classes, TRUE);
+        $this->updateClasses($classes, TRUE);
       }
       finally {
         $lock->release(UtilikitConstants::LOCK_CSS_UPDATE);
       }
     }
     else {
-      utilikit_update_classes($classes, TRUE);
+      $this->updateClasses($classes, TRUE);
     }
   }
 
@@ -341,6 +344,254 @@ class UtilikitHooks {
     if (\Drupal::hasService('utilikit.service_provider')) {
       \Drupal::service('utilikit.service_provider')->regenerateStaticCss();
     }
+  }
+
+  /**
+   * Renders README.md for the help system.
+   *
+   * Attempts to render the module's README.md file using the Markdown filter
+   * if available, otherwise falls back to plain text display with HTML
+   * escaping for security. Also used by the help, examples, playground and
+   * test sub-modules.
+   *
+   * @return string
+   *   The rendered content of README.md, either as processed Markdown or
+   *   as escaped HTML in a <pre> tag.
+   */
+  public static function renderReadme(): string {
+    $readme_path = dirname(__DIR__, 2) . '/README.md';
+    $text = file_get_contents($readme_path);
+
+    if ($text === FALSE) {
+      // Cast: t() returns TranslatableMarkup, and this method declares string.
+      return (string) t('README.md file not found.');
+    }
+
+    if (!\Drupal::moduleHandler()->moduleExists('markdown')) {
+      return '<pre>' . htmlspecialchars($text) . '</pre>';
+    }
+
+    // Use the Markdown filter to render the README.
+    $filter_manager = \Drupal::service('plugin.manager.filter');
+    $settings = \Drupal::config('markdown.settings')->getRawData();
+    $filter = $filter_manager->createInstance('markdown', ['settings' => $settings]);
+    return $filter->process($text, 'en')->getProcessedText();
+  }
+
+  /**
+   * Builds the drupalSettings array for UtiliKit sub-module pages.
+   *
+   * Centralizes the common drupalSettings configuration that all sub-modules
+   * (help, examples, playground, test) need when forcing inline mode. This
+   * eliminates duplication of settings, breakpoints, and library attachment
+   * logic across the sub-module hook classes.
+   *
+   * @param array<string, mixed> $attachments
+   *   The page attachments array, passed by reference.
+   * @param string $submodule_library
+   *   The sub-module's own library to attach (e.g., 'utilikit_help/help').
+   */
+  public static function attachInlineSettings(array &$attachments, string $submodule_library): void {
+    $config = \Drupal::config('utilikit.settings');
+
+    // Developer tools (devMode, adminPreview, showPageErrors, logLevel) are
+    // restricted to the admin user (uid 1) only.
+    $isAdmin = (int) \Drupal::currentUser()->id() === 1;
+
+    $attachments['#attached']['drupalSettings']['utilikit'] = [
+      'devMode' => $isAdmin && (bool) $config->get('dev_mode'),
+      'showPageErrors' => $isAdmin && (bool) $config->get('show_page_errors'),
+      'enableTransitions' => (bool) $config->get('enable_transitions'),
+      'debounce' => (int) ($config->get('debounce') ?? 50),
+      'logLevel' => $isAdmin ? ($config->get('log_level') ?? 'warnings') : 'off',
+      'adminPreview' => $isAdmin && (bool) $config->get('admin_preview'),
+      'activeBreakpoints' => array_keys(UtilikitConstants::DEFAULT_BREAKPOINTS),
+      'renderingMode' => 'inline',
+      'breakpoints' => UtilikitConstants::BREAKPOINT_VALUES,
+    ];
+
+    // Always attach inline engine for sub-module pages.
+    $attachments['#attached']['library'][] = 'utilikit/utilikit.engine';
+    $attachments['#attached']['library'][] = $submodule_library;
+
+    if ($isAdmin && $config->get('show_page_errors')) {
+      $attachments['#attached']['library'][] = 'utilikit/utilikit.engine.message';
+    }
+
+    if ($isAdmin && $config->get('dev_mode')) {
+      $attachments['#attached']['library'][] = 'utilikit/utilikit.debug';
+    }
+
+    // The settings above read configuration and the uid 1 check, so they vary
+    // by the super user context and are invalidated with the settings config.
+    $attachments['#cache']['tags'][] = UtilikitConstants::CACHE_TAG_CONFIG;
+    $attachments['#cache']['contexts'][] = 'user.is_super_user';
+  }
+
+  /**
+   * Implements hook_js_settings_alter().
+   *
+   * Publishes the rule definitions to JavaScript, from the one place they are
+   * declared.
+   *
+   * WHY THIS HOOK AND NOT THE FIVE ATTACH POINTS. `drupalSettings.utilikit` is
+   * built in five separate places: pageAttachments() and the four submodules
+   * through attachInlineSettings(). Adding the rules to each would be five
+   * copies of one decision and a sixth waiting to be forgotten by the next
+   * submodule. This hook runs wherever those settings already exist, so the
+   * rules travel with them and cannot be left behind.
+   *
+   * WHY IT IS GUARDED ON `utilikit` BEING PRESENT. The rules are ~50 entries;
+   * putting them on pages that have no UtiliKit engine would be payload for
+   * nothing. The guard means they appear exactly where the engine does.
+   *
+   * MEASURED 2026-09-05, and this is the reason the hook exists at all: the
+   * same fifty rules were declared three times, once in PHP and twice in
+   * JavaScript, and had already drifted. Four sizing rules carried `allowAuto`
+   * in JavaScript and not in PHP, so `uk-wd--auto` rendered in inline mode and
+   * produced NO CSS in static and head mode. A second copy of a fact is not
+   * untidiness; it is the bug, waiting.
+   *
+   * @phpstan-param array<string, mixed> $settings
+   */
+  #[Hook('js_settings_alter')]
+  public function jsSettingsAlter(array &$settings, AttachedAssetsInterface $assets): void {
+    if (!isset($settings['utilikit']) || !is_array($settings['utilikit'])) {
+      return;
+    }
+
+    $settings['utilikit']['rules'] = UtilikitRules::getRules();
+    // The keyword lists travel with the rules for the same reason: they were a
+    // second implementation of one rule. PHP had no list at all and emitted any
+    // word it was given; JavaScript had the list and rejected the same class.
+    $settings['utilikit']['keywords'] = UtilikitRules::getAllowedKeywords();
+  }
+
+  /**
+   * Determines whether UtiliKit should be applied to the current page.
+   *
+   * Evaluates scope configuration settings to determine if UtiliKit should
+   * be active on the current page. Handles global scope, admin route
+   * exclusions, content type restrictions, and special module routes.
+   *
+   * @param array<string, mixed> $config
+   *   Configuration array containing:
+   *   - 'scope_global': Whether global scope is enabled
+   *   - 'disable_admin': Whether to disable on admin routes
+   *   - 'scope_content_types': Whether content type scoping is enabled
+   *   - 'enabled_content_types': Array of enabled content type machine names.
+   *
+   * @return bool
+   *   TRUE if UtiliKit should be applied to the current page, FALSE otherwise.
+   */
+  public function shouldApply(array $config): bool {
+    $route_name = \Drupal::routeMatch()->getRouteName();
+    $utilikit_submodule_routes = [
+      'utilikit_playground.page',
+      'utilikit_examples.page',
+      'utilikit_test.suite',
+    ];
+
+    if (in_array($route_name, $utilikit_submodule_routes, TRUE)) {
+      return FALSE;
+    }
+
+    if ($config['scope_global']) {
+      if ($config['disable_admin'] && \Drupal::service('router.admin_context')->isAdminRoute()) {
+        return FALSE;
+      }
+      return TRUE;
+    }
+
+    if ($config['scope_content_types']) {
+      $route_match = \Drupal::routeMatch();
+      $node = $route_match->getParameter('node');
+
+      if ($node instanceof NodeInterface) {
+        $enabled_types = $config['enabled_content_types'] ?? [];
+        return in_array($node->bundle(), $enabled_types, TRUE);
+      }
+    }
+
+    return FALSE;
+  }
+
+  /**
+   * Cleans up static CSS files and clears all related caches.
+   *
+   * Removes all UtiliKit static CSS files from the file system and clears all
+   * caches to ensure a clean state. Used during mode switches and
+   * troubleshooting operations.
+   */
+  public function cleanupStaticFiles(): void {
+    \Drupal::service('utilikit.file_manager')->cleanupStaticFiles();
+    \Drupal::service('utilikit.cache_manager')->clearAllCaches();
+  }
+
+  /**
+   * Invalidates CSS-related caches without affecting other cache types.
+   *
+   * Targeted cache invalidation that clears only CSS-related caches, leaving
+   * other caches intact for better performance during CSS updates.
+   */
+  public function invalidateCaches(): void {
+    \Drupal::service('utilikit.cache_manager')->clearCssCaches();
+  }
+
+  /**
+   * Updates UtiliKit CSS with new utility classes.
+   *
+   * Central method for processing utility classes and updating the CSS
+   * generation. Includes logic to prevent recursive calls when invoked
+   * from entity presave operations.
+   *
+   * @param list<string> $classes
+   *   Array of utility class names to process and add to the CSS.
+   * @param bool $force
+   *   If TRUE, bypasses the recursive call check. Defaults to FALSE.
+   */
+  public function updateClasses(array $classes, bool $force = FALSE): void {
+    if (!$force) {
+      $backtrace = debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 3);
+      foreach ($backtrace as $call) {
+        // The presave implementation is a method of this class now; the old
+        // procedural utilikit_entity_presave() frame no longer exists.
+        if (($call['class'] ?? '') === self::class && $call['function'] === 'entityPresave') {
+          return;
+        }
+      }
+    }
+
+    $serviceProvider = \Drupal::service('utilikit.service_provider');
+    $serviceProvider->updateCssAndFile($classes);
+  }
+
+  /**
+   * Determines whether an entity should be scanned for utility classes.
+   *
+   * Evaluates whether a given entity should be included in content scanning
+   * operations. Excludes test entities and example content by default, and
+   * allows other modules to alter the exclusion logic through a hook.
+   *
+   * @param \Drupal\Core\Entity\EntityInterface $entity
+   *   The entity to evaluate for scanning inclusion.
+   *
+   * @return bool
+   *   TRUE if the entity should be scanned, FALSE if it should be excluded.
+   */
+  public function shouldScanEntity(EntityInterface $entity): bool {
+    if (str_starts_with($entity->getEntityTypeId(), 'utilikit_test')) {
+      return FALSE;
+    }
+
+    if ($entity->getEntityTypeId() === 'node' && $entity->bundle() === 'utilikit_example') {
+      return FALSE;
+    }
+
+    $exclude = FALSE;
+    \Drupal::moduleHandler()->alter('utilikit_cleanup_exclude_entity', $exclude, $entity);
+
+    return !$exclude;
   }
 
 }

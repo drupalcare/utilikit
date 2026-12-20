@@ -73,9 +73,9 @@ class UtilikitClasses extends CKEditor5PluginDefault implements ContainerFactory
     array $configuration,
     string $plugin_id,
     CKEditor5PluginDefinition $plugin_definition,
-    private readonly RouteProviderInterface $routeProvider,
-    private readonly AccessManagerInterface $accessManager,
-    private readonly AccountInterface $currentUser,
+    protected RouteProviderInterface $routeProvider,
+    protected AccessManagerInterface $accessManager,
+    protected AccountInterface $currentUser,
   ) {
     parent::__construct($configuration, $plugin_id, $plugin_definition);
   }

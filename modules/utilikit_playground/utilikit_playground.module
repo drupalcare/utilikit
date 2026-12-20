@@ -51,7 +51,7 @@ function utilikit_playground_theme($existing, $type, $theme, $path): array {
  * Forces inline rendering mode for playground pages for immediate
  * visual feedback during utility class experimentation.
  *
- * @see _utilikit_attach_inline_settings()
+ * @see \Drupal\utilikit\Hook\UtilikitHooks::attachInlineSettings()
  * @phpstan-param array<string, mixed> $attachments
  */
 #[LegacyHook]

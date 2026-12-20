@@ -4,6 +4,7 @@ namespace Drupal\utilikit_examples\Hook;
 
 use Drupal\Core\Routing\RouteMatchInterface;
 use Drupal\Core\Hook\Attribute\Hook;
+use Drupal\utilikit\Hook\UtilikitHooks;
 
 /**
  * Hook implementations for utilikit_examples.
@@ -22,7 +23,7 @@ class UtilikitExamplesHooks {
   #[Hook('help')]
   public function help(string $route_name, RouteMatchInterface $route_match): ?string {
     if ($route_name === 'help.page.utilikit_examples') {
-      return _utilikit_helper_render_readme();
+      return UtilikitHooks::renderReadme();
     }
     return NULL;
   }
@@ -63,14 +64,14 @@ class UtilikitExamplesHooks {
    * Forces inline rendering mode for examples pages regardless of global
    * settings to ensure consistent demonstration display.
    *
-   * @see _utilikit_attach_inline_settings()
+   * @see \Drupal\utilikit\Hook\UtilikitHooks::attachInlineSettings()
    */
   #[Hook('page_attachments')]
   public function pageAttachments(array &$attachments): void {
     if ($this->routeMatch->getRouteName() !== 'utilikit_examples.page') {
       return;
     }
-    _utilikit_attach_inline_settings($attachments, 'utilikit_examples/utilikit.examples');
+    UtilikitHooks::attachInlineSettings($attachments, 'utilikit_examples/utilikit.examples');
   }
 
 }

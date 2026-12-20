@@ -4,6 +4,7 @@ namespace Drupal\utilikit_test\Hook;
 
 use Drupal\Core\Routing\RouteMatchInterface;
 use Drupal\Core\Hook\Attribute\Hook;
+use Drupal\utilikit\Hook\UtilikitHooks;
 
 /**
  * Hook implementations for utilikit_test.
@@ -22,7 +23,7 @@ class UtilikitTestHooks {
   #[Hook('help')]
   public function help(string $route_name, RouteMatchInterface $route_match): ?string {
     if ($route_name === 'help.page.utilikit_test') {
-      return _utilikit_helper_render_readme();
+      return UtilikitHooks::renderReadme();
     }
     return NULL;
   }
@@ -60,14 +61,14 @@ class UtilikitTestHooks {
    * Forces inline rendering mode for test suite pages to ensure consistent
    * and predictable test execution regardless of global settings.
    *
-   * @see _utilikit_attach_inline_settings()
+   * @see \Drupal\utilikit\Hook\UtilikitHooks::attachInlineSettings()
    */
   #[Hook('page_attachments')]
   public function pageAttachments(array &$attachments): void {
     if ($this->routeMatch->getRouteName() !== 'utilikit_test.suite') {
       return;
     }
-    _utilikit_attach_inline_settings($attachments, 'utilikit_test/test.suite');
+    UtilikitHooks::attachInlineSettings($attachments, 'utilikit_test/test.suite');
   }
 
 }

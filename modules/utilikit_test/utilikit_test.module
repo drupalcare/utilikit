@@ -77,7 +77,7 @@ function utilikit_test_theme($existing, $type, $theme, $path): array {
  * Forces inline rendering mode for test suite pages to ensure consistent
  * and predictable test execution regardless of global settings.
  *
- * @see _utilikit_attach_inline_settings()
+ * @see \Drupal\utilikit\Hook\UtilikitHooks::attachInlineSettings()
  * @phpstan-param array<string, mixed> $attachments
  */
 #[LegacyHook]
