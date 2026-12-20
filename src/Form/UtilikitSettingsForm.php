@@ -626,8 +626,8 @@ class UtilikitSettingsForm extends ConfigFormBase {
     if ($rendering_mode === 'static' || $rendering_mode === 'head') {
       $cacheSection['cache']['regenerate_note'] = [
         '#markup' => '<p class="utilikit-settings__note">' .
-        $this->t('To regenerate the CSS file, use the "Reset all CSS" button above, then save this form.') .
-        '</p>',
+          $this->t('To regenerate the CSS file, use the "Reset all CSS" button above, then save this form.') .
+          '</p>',
       ];
     }
 
