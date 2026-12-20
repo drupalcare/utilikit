@@ -87,7 +87,7 @@ final class UtilikitRulesSingleSourceTest extends UnitTestCase {
    * No JavaScript file declares a rule of its own.
    *
    * This is the whole point: PHP declares the rules, and
-   * utilikit_js_settings_alter() publishes them. A second declaration anywhere
+   * UtilikitHooks::jsSettingsAlter() publishes them. A second declaration anywhere
    * is the defect, whether or not it currently agrees.
    */
   public function testNoJavaScriptFileDeclaresRules(): void {
@@ -114,7 +114,7 @@ final class UtilikitRulesSingleSourceTest extends UnitTestCase {
     self::assertSame([], $offenders, implode("\n", array_merge(
       ['A JavaScript file declares utility rules. They are declared once, in'],
       ['UtilikitRules::getRules(), and reach JavaScript through'],
-      ['utilikit_js_settings_alter(). Offending files:'],
+      ['UtilikitHooks::jsSettingsAlter(). Offending files:'],
       $offenders,
     )));
   }

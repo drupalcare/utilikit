@@ -13,7 +13,7 @@
  * and `rt: 'transform'` where it is `rotate`.
  *
  * The file under test no longer declares rules. It reads them from
- * `drupalSettings.utilikit.rules`, published by utilikit_js_settings_alter()
+ * `drupalSettings.utilikit.rules`, published by UtilikitHooks::jsSettingsAlter()
  * from UtilikitRules::getRules(). So what is worth testing here is the shim's
  * contract, not the content of the rules:
  *
@@ -109,7 +109,7 @@ describe('utilikit.rules.js — the registry shim', () => {
 
     expect(errors).toHaveLength(1);
     expect(errors[0]).toMatch(/drupalSettings\.utilikit\.rules/);
-    expect(errors[0]).toMatch(/utilikit_js_settings_alter/);
+    expect(errors[0]).toMatch(/UtilikitHooks::jsSettingsAlter/);
   });
 
   test('reports it when the utilikit settings are absent entirely', () => {

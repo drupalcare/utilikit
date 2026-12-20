@@ -43,10 +43,11 @@ class HookClassResolutionTest extends TestCase {
   /**
    * The number of #[LegacyHook] wrappers that resolve a Hook class.
    *
-   * 7 in utilikit.module, 3 each in the examples, help, playground and test
-   * sub-modules.
+   * 12 in utilikit.module (7 #[LegacyHook] wrappers and 5 deprecated
+   * helper stand-ins kept until 2.0.0), 3 each in the examples, help,
+   * playground and test sub-modules.
    */
-  private const EXPECTED_WRAPPERS = 19;
+  private const EXPECTED_WRAPPERS = 24;
 
   /**
    * Procedural files of the module and its sub-modules.

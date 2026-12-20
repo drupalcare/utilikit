@@ -37,7 +37,7 @@ correct, and anything that offers one is offering a subset.
 ## 1a · The data contract the AI works against
 
 **Settled 2026-09-05.** `UtilikitRules::getRules()` is now the ONE declaration
-of the rules, and `utilikit_js_settings_alter()` publishes it to JavaScript as
+of the rules, and `UtilikitHooks::jsSettingsAlter()` publishes it to JavaScript as
 `drupalSettings.utilikit.rules`. Before that it existed four times and had
 already drifted. Every tool here reads that at runtime, never a list typed into
 a prompt.

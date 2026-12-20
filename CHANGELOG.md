@@ -14,6 +14,16 @@ the record for those.
 
 ## [Unreleased]
 
+### Changed
+
+- The Update CSS endpoint checks every class against the utility rules on every update path, including static mode and the queued updates, and it takes the rendering mode from the site settings only.
+- Drupal 11.5: the code in `utilikit.module` moved into `UtilikitHooks`. The five helper functions `utilikit_should_apply()`, `utilikit_update_classes()`, `utilikit_cleanup_static_files()`, `utilikit_invalidate_caches()` and `utilikit_should_scan_entity()` still work and are deprecated; they will be removed in 2.0.0. Use the matching `UtilikitHooks` methods.
+- Drupal 11.5: the CSS libraries no longer set a weight. The static CSS file still loads last.
+- PHP 8.3 is the minimum, matching Drupal 11.2.
+- UtiliKit CKEditor: the plugin bundles are rebuilt, and the color picker label reads "Pick a color".
+- The module description on the Extend page links to the documentation and the live demo again.
+- Coding standards and JavaScript lint fixes across the module; no change in behaviour.
+
 ## [1.0.8] — 2026-11-27
 
 Covers everything since 1.0.7, the last published release.

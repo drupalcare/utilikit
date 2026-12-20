@@ -33,7 +33,7 @@
    *
    * THIS FILE NO LONGER DECLARES THE RULES. They are declared once, in
    * UtilikitRules::getRules(), and published to JavaScript by
-   * utilikit_js_settings_alter(). Every rule object still has the same shape:
+   * UtilikitHooks::jsSettingsAlter(). Every rule object still has the same shape:
    *
    * - css: The target CSS property name (camelCase)
    * - group: The functional group, for grouped listings
@@ -78,7 +78,7 @@
         'drupalSettings.utilikit.rules is missing, so no utility class can be ' +
         'processed. This usually means the utilikit/utilikit.engine library was ' +
         'attached without the module settings that accompany it — see ' +
-        'utilikit_js_settings_alter() in utilikit.module.',
+        'UtilikitHooks::jsSettingsAlter() in src/Hook/UtilikitHooks.php.',
     );
   }
 

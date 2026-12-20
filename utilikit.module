@@ -20,6 +20,7 @@
 
 declare(strict_types=1);
 
+use Drupal\Core\Hook\Attribute\ExtensionFileIsConverted;
 use Drupal\Core\Hook\Attribute\LegacyHook;
 use Drupal\utilikit\Hook\UtilikitHooks;
 use Drupal\Core\Entity\EntityInterface;
@@ -32,6 +33,7 @@ use Drupal\Core\Routing\RouteMatchInterface;
  * README.md file when accessed through the help system.
  */
 #[LegacyHook]
+#[ExtensionFileIsConverted]
 function utilikit_help(string $route_name, RouteMatchInterface $route_match): ?string {
   return \Drupal::classResolver(UtilikitHooks::class)->help($route_name, $route_match);
 }
@@ -123,4 +125,86 @@ function utilikit_css_alter(array &$css): void {
 #[LegacyHook]
 function utilikit_cache_flush(): void {
   \Drupal::classResolver(UtilikitHooks::class)->cacheFlush();
+}
+
+/**
+ * Checks whether UtiliKit should be applied to the current page.
+ *
+ * @param array<string, mixed> $config
+ *   The UtiliKit settings.
+ *
+ * @return bool
+ *   TRUE if UtiliKit applies to the current page.
+ *
+ * @deprecated in utilikit:1.0.9 and is removed from utilikit:2.0.0. Use
+ *   \Drupal\utilikit\Hook\UtilikitHooks::shouldApply() instead.
+ *
+ * @see https://www.drupal.org/node/3619765
+ */
+function utilikit_should_apply(array $config): bool {
+  @trigger_error('utilikit_should_apply() is deprecated in utilikit:1.0.9 and is removed from utilikit:2.0.0. Use \\Drupal\\utilikit\\Hook\\UtilikitHooks::shouldApply() instead. See https://www.drupal.org/node/3619765', E_USER_DEPRECATED);
+  return \Drupal::classResolver(UtilikitHooks::class)->shouldApply($config);
+}
+
+/**
+ * Removes the static CSS files and clears the related caches.
+ *
+ * @deprecated in utilikit:1.0.9 and is removed from utilikit:2.0.0. Use
+ *   \Drupal\utilikit\Hook\UtilikitHooks::cleanupStaticFiles() instead.
+ *
+ * @see https://www.drupal.org/node/3619765
+ */
+function utilikit_cleanup_static_files(): void {
+  @trigger_error('utilikit_cleanup_static_files() is deprecated in utilikit:1.0.9 and is removed from utilikit:2.0.0. Use \\Drupal\\utilikit\\Hook\\UtilikitHooks::cleanupStaticFiles() instead. See https://www.drupal.org/node/3619765', E_USER_DEPRECATED);
+  \Drupal::classResolver(UtilikitHooks::class)->cleanupStaticFiles();
+}
+
+/**
+ * Clears the CSS-related caches only.
+ *
+ * @deprecated in utilikit:1.0.9 and is removed from utilikit:2.0.0. Use
+ *   \Drupal\utilikit\Hook\UtilikitHooks::invalidateCaches() instead.
+ *
+ * @see https://www.drupal.org/node/3619765
+ */
+function utilikit_invalidate_caches(): void {
+  @trigger_error('utilikit_invalidate_caches() is deprecated in utilikit:1.0.9 and is removed from utilikit:2.0.0. Use \\Drupal\\utilikit\\Hook\\UtilikitHooks::invalidateCaches() instead. See https://www.drupal.org/node/3619765', E_USER_DEPRECATED);
+  \Drupal::classResolver(UtilikitHooks::class)->invalidateCaches();
+}
+
+/**
+ * Adds utility classes and updates the CSS.
+ *
+ * @param list<string> $classes
+ *   The utility class names.
+ * @param bool $force
+ *   TRUE to skip the entity presave recursion check.
+ *
+ * @deprecated in utilikit:1.0.9 and is removed from utilikit:2.0.0. Use
+ *   \Drupal\utilikit\Hook\UtilikitHooks::updateClasses() instead.
+ *
+ * @see https://www.drupal.org/node/3619765
+ */
+function utilikit_update_classes(array $classes, bool $force = FALSE): void {
+  @trigger_error('utilikit_update_classes() is deprecated in utilikit:1.0.9 and is removed from utilikit:2.0.0. Use \\Drupal\\utilikit\\Hook\\UtilikitHooks::updateClasses() instead. See https://www.drupal.org/node/3619765', E_USER_DEPRECATED);
+  \Drupal::classResolver(UtilikitHooks::class)->updateClasses($classes, $force);
+}
+
+/**
+ * Checks whether an entity's content should be scanned for classes.
+ *
+ * @param \Drupal\Core\Entity\EntityInterface $entity
+ *   The entity being saved.
+ *
+ * @return bool
+ *   TRUE if the entity should be scanned.
+ *
+ * @deprecated in utilikit:1.0.9 and is removed from utilikit:2.0.0. Use
+ *   \Drupal\utilikit\Hook\UtilikitHooks::shouldScanEntity() instead.
+ *
+ * @see https://www.drupal.org/node/3619765
+ */
+function utilikit_should_scan_entity(EntityInterface $entity): bool {
+  @trigger_error('utilikit_should_scan_entity() is deprecated in utilikit:1.0.9 and is removed from utilikit:2.0.0. Use \\Drupal\\utilikit\\Hook\\UtilikitHooks::shouldScanEntity() instead. See https://www.drupal.org/node/3619765', E_USER_DEPRECATED);
+  return \Drupal::classResolver(UtilikitHooks::class)->shouldScanEntity($entity);
 }
