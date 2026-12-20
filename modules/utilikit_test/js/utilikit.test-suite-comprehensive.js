@@ -772,7 +772,7 @@
           ...r,
         })),
         failedTests: Array.from(this.testResults.entries())
-          .filter(([_, r]) => !r.passed)
+          .filter(([, r]) => !r.passed)
           .map(([id, r]) => ({
             id,
             class: r.className,

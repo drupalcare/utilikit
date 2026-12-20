@@ -311,30 +311,6 @@
   }
 
   /**
-   * Validates UtiliKit utility class name format and safety.
-   *
-   * Checks class names against the expected UtiliKit pattern to ensure
-   * they are valid utility classes. Includes length validation to prevent
-   * potential security issues with extremely long class names.
-   *
-   * @param {string} className
-   *   The CSS class name to validate.
-   *
-   * @return {boolean}
-   *   TRUE if the class name follows valid UtiliKit format, FALSE otherwise.
-   *
-   * @example
-   *   isValidUtilityClass('uk-pd--16');     // true
-   *   isValidUtilityClass('uk-md-mg--auto'); // true
-   *   isValidUtilityClass('invalid-class');  // false
-   */
-  function isValidUtilityClass(className) {
-    const pattern =
-      /^uk-(?:(?:sm|md|lg|xl|xxl)-)?[a-z]{2,4}--[a-zA-Z0-9\-_.%]+$/;
-    return pattern.test(className) && className.length <= 200;
-  }
-
-  /**
    * Sanitizes server response data to prevent XSS attacks.
    *
    * Processes server response objects to ensure they contain only safe,

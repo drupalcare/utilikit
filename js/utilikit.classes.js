@@ -326,7 +326,6 @@
 
     // Get runtime configuration for mode detection and debugging
     const renderingMode = drupalSettings.utilikit?.renderingMode || 'inline';
-    const isDevMode = drupalSettings.utilikit?.devMode || false;
     const isStaticMode = renderingMode === 'static';
 
     elements.forEach((el) => {
