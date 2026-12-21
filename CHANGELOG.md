@@ -23,6 +23,8 @@ the record for those.
 - UtiliKit CKEditor: the plugin bundles are rebuilt, and the color picker label reads "Pick a color".
 - The module description on the Extend page links to the documentation and the live demo again.
 - Coding standards and JavaScript lint fixes across the module; no change in behavior.
+- The stored list of utility classes now stops at 50,000. An update that would go past it adds nothing, the Update CSS button shows a message, and the site log records a warning, so CSS keeps building for the classes already stored.
+- A database update removes stored entries that are not valid utility classes. Run `drush updatedb` or visit `update.php` after updating.
 - Test Suite: accepts `flow-start` and `flow-end`, which the CSS specification now reports for `flex-start` and `flex-end` (Chrome already does).
 
 ## [1.0.8] — 2026-11-27

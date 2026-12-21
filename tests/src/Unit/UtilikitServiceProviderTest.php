@@ -356,7 +356,7 @@ final class UtilikitServiceProviderTest extends UnitTestCase {
 
     $this->stateManager
       ->expects($this->once())
-      ->method('addKnownClasses')
+      ->method('addKnownClassesWithinLimit')
       ->with($valid)
       ->willReturn($all);
 
@@ -387,6 +387,52 @@ final class UtilikitServiceProviderTest extends UnitTestCase {
     $result = $this->serviceProvider->updateCssAndFile($input);
 
     $this->assertTrue($result);
+  }
+
+  /**
+   * Tests updateCssAndFile stores nothing when the class limit is reached.
+   *
+   * @covers ::updateCssAndFile
+   */
+  public function testUpdateCssAndFileRefusedByClassLimit(): void {
+    $this->logger = $this->createMock(LoggerInterface::class);
+    $this->contentScanner = $this->createMock(UtilikitContentScanner::class);
+    $this->cssGenerator = $this->createMock(UtilikitCssGenerator::class);
+    $this->fileManager = $this->createMock(UtilikitFileManager::class);
+    $this->stateManager = $this->createMock(UtilikitStateManager::class);
+    $this->buildSubject();
+
+    $valid = ['uk-m--10'];
+
+    $this->contentScanner
+      ->expects($this->once())
+      ->method('validateUtilityClasses')
+      ->willReturn($valid);
+
+    $this->stateManager
+      ->expects($this->once())
+      ->method('addKnownClassesWithinLimit')
+      ->with($valid)
+      ->willReturn(NULL);
+
+    $this->logger
+      ->expects($this->once())
+      ->method('warning')
+      ->with($this->stringContains('Refused to store'));
+
+    $this->cssGenerator
+      ->expects($this->never())
+      ->method('generateCssFromClasses');
+
+    $this->stateManager
+      ->expects($this->never())
+      ->method('setGeneratedCss');
+
+    $this->fileManager
+      ->expects($this->never())
+      ->method('ensureStaticCssFile');
+
+    $this->assertFalse($this->serviceProvider->updateCssAndFile($valid));
   }
 
   /**

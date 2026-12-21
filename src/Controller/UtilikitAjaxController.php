@@ -297,7 +297,10 @@ class UtilikitAjaxController extends ControllerBase {
           $validClasses = $this->serviceProvider->getContentScanner()->validateUtilityClasses($data['classes']);
 
           if (!empty($validClasses)) {
-            $allClasses = $this->serviceProvider->getStateManager()->addKnownClasses($validClasses);
+            $allClasses = $this->serviceProvider->getStateManager()->addKnownClassesWithinLimit($validClasses);
+            if ($allClasses === NULL) {
+              return $this->createClassLimitResponse(count($validClasses));
+            }
             $css = $this->serviceProvider->getCssGenerator()->generateCssFromClasses($allClasses);
 
             // Apply optimization if enabled.
@@ -332,8 +335,11 @@ class UtilikitAjaxController extends ControllerBase {
         if (!empty($validClasses)) {
           $stateManager = $this->serviceProvider->getStateManager();
           $beforeCount = count($stateManager->getKnownClasses());
-          $stateManager->addKnownClasses($validClasses);
-          $afterCount = count($stateManager->getKnownClasses());
+          $allClasses = $stateManager->addKnownClassesWithinLimit($validClasses);
+          if ($allClasses === NULL) {
+            return $this->createClassLimitResponse(count($validClasses));
+          }
+          $afterCount = count($allClasses);
 
           if ($afterCount > $beforeCount) {
             $this->logger->info('Added @new new classes (total: @total)', [
@@ -440,8 +446,10 @@ class UtilikitAjaxController extends ControllerBase {
         $queuedClasses = $item->data['classes'] ?? [];
         $queuedClasses = is_array($queuedClasses) ? array_filter($queuedClasses, 'is_string') : [];
         $validClasses = array_values($this->serviceProvider->getContentScanner()->validateUtilityClasses($queuedClasses));
-        if (!empty($validClasses)) {
-          $stateManager->addKnownClasses($validClasses);
+        // An item that would push the stored total past the limit stores
+        // nothing and is still deleted, so it is not retried forever.
+        if (!empty($validClasses) && $stateManager->addKnownClassesWithinLimit($validClasses) === NULL) {
+          $this->logClassLimitRefusal(count($validClasses));
         }
         $queue->deleteItem($item);
         $processed++;
@@ -460,6 +468,39 @@ class UtilikitAjaxController extends ControllerBase {
     if ($processed > 0) {
       $this->serviceProvider->regenerateStaticCss();
     }
+  }
+
+  /**
+   * Logs a refused store of classes that would pass the stored-class limit.
+   *
+   * @param int $count
+   *   The number of valid classes that were not stored.
+   */
+  private function logClassLimitRefusal(int $count): void {
+    $this->logger->warning('Refused to store @count utility classes: the stored total would exceed @limit.', [
+      '@count' => $count,
+      '@limit' => UtilikitConstants::MAX_CLASSES_WARNING_THRESHOLD,
+    ]);
+  }
+
+  /**
+   * Builds the error response for a request refused by the class limit.
+   *
+   * The update button shows the message of any JSON response whose status
+   * is "error", whatever the HTTP code.
+   *
+   * @param int $count
+   *   The number of valid classes in the refused request.
+   *
+   * @return \Symfony\Component\HttpFoundation\JsonResponse
+   *   A 400 error response; nothing from the request was stored.
+   */
+  private function createClassLimitResponse(int $count): JsonResponse {
+    $this->logClassLimitRefusal($count);
+    return $this->createErrorResponse(
+      'The site already stores the maximum number of utility classes (' . UtilikitConstants::MAX_CLASSES_WARNING_THRESHOLD . '). Nothing was added. Ask an administrator to clear unused classes.',
+      400
+    );
   }
 
   /**

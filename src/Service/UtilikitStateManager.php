@@ -75,6 +75,33 @@ class UtilikitStateManager {
   }
 
   /**
+   * Adds new utility classes unless the stored total would pass the limit.
+   *
+   * This is the single place the stored-class limit is enforced for writers
+   * whose classes come from a request or a queue item. When the merged total
+   * would exceed UtilikitConstants::MAX_CLASSES_WARNING_THRESHOLD, nothing is
+   * stored, so the CSS generator, which refuses sets over that limit, keeps
+   * working for the classes already known.
+   *
+   * @param list<string> $newClasses
+   *   An array of new utility class names to add to the known classes.
+   *
+   * @return list<string>|null
+   *   The complete merged array of known classes, or NULL when the merged
+   *   total would exceed the limit and nothing was stored.
+   *
+   * @see \Drupal\utilikit\Service\UtilikitConstants::MAX_CLASSES_WARNING_THRESHOLD
+   */
+  public function addKnownClassesWithinLimit(array $newClasses): ?array {
+    $mergedClasses = array_unique(array_merge($this->getKnownClasses(), $newClasses));
+    if (count($mergedClasses) > UtilikitConstants::MAX_CLASSES_WARNING_THRESHOLD) {
+      return NULL;
+    }
+    $this->setKnownClasses($mergedClasses);
+    return $mergedClasses;
+  }
+
+  /**
    * Gets the generated CSS content.
    *
    * @return string

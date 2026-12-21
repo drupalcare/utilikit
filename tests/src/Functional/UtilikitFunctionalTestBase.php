@@ -70,7 +70,9 @@ abstract class UtilikitFunctionalTestBase extends BrowserTestBase {
         'http_errors' => FALSE,
       ]);
 
-      return $this->lastJsonResponse->getBody()->getContents();
+      // Cast, not getContents(): the browser output logger may already have
+      // read the stream, and the cast rewinds it before reading.
+      return (string) $this->lastJsonResponse->getBody();
     }
     catch (\Exception $e) {
       $this->lastJsonResponse = NULL;

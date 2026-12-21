@@ -125,6 +125,74 @@ class UtilikitStateManagerTest extends UnitTestCase {
   }
 
   /**
+   * Tests addKnownClassesWithinLimit stores a set that reaches the limit.
+   *
+   * @covers ::addKnownClassesWithinLimit
+   */
+  public function testAddKnownClassesWithinLimitAcceptsUpToLimit(): void {
+    $this->state = $this->createMock(StateInterface::class);
+    $this->buildSubject();
+
+    $existing = $this->buildClasses(UtilikitConstants::MAX_CLASSES_WARNING_THRESHOLD - 1);
+
+    $this->state->expects($this->once())
+      ->method('get')
+      ->with(UtilikitConstants::STATE_KNOWN_CLASSES, [])
+      ->willReturn($existing);
+
+    $this->state->expects($this->once())
+      ->method('set')
+      ->with(UtilikitConstants::STATE_KNOWN_CLASSES, $this->callback(
+        static fn ($arg): bool => is_array($arg) && count($arg) === UtilikitConstants::MAX_CLASSES_WARNING_THRESHOLD
+      ));
+
+    // One already-known class and one new one: the total reaches the limit
+    // exactly, which is allowed.
+    $result = $this->stateManager->addKnownClassesWithinLimit(['uk-pd--0', 'uk-mg--1']);
+    $this->assertNotNull($result);
+    $this->assertCount(UtilikitConstants::MAX_CLASSES_WARNING_THRESHOLD, $result);
+  }
+
+  /**
+   * Tests addKnownClassesWithinLimit stores nothing past the limit.
+   *
+   * @covers ::addKnownClassesWithinLimit
+   */
+  public function testAddKnownClassesWithinLimitRefusesPastLimit(): void {
+    $this->state = $this->createMock(StateInterface::class);
+    $this->buildSubject();
+
+    $existing = $this->buildClasses(UtilikitConstants::MAX_CLASSES_WARNING_THRESHOLD - 1);
+
+    $this->state->expects($this->once())
+      ->method('get')
+      ->with(UtilikitConstants::STATE_KNOWN_CLASSES, [])
+      ->willReturn($existing);
+
+    $this->state->expects($this->never())
+      ->method('set');
+
+    $this->assertNull($this->stateManager->addKnownClassesWithinLimit(['uk-mg--1', 'uk-mg--2']));
+  }
+
+  /**
+   * Builds a list of distinct valid-looking utility classes.
+   *
+   * @param int $count
+   *   The number of classes to build.
+   *
+   * @return list<string>
+   *   Classes uk-pd--0 to uk-pd--($count - 1).
+   */
+  private function buildClasses(int $count): array {
+    $classes = [];
+    for ($i = 0; $i < $count; $i++) {
+      $classes[] = 'uk-pd--' . $i;
+    }
+    return $classes;
+  }
+
+  /**
    * Tests getGeneratedCss method.
    *
    * @covers ::getGeneratedCss

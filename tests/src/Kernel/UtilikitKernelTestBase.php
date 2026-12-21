@@ -18,11 +18,16 @@ abstract class UtilikitKernelTestBase extends KernelTestBase {
   /**
    * {@inheritdoc}
    */
-  protected function tearDown(): void {
-    // Clean up files (not part of DB transaction).
+  protected function assertPostConditions(): void {
+    // Clean up before the parent shuts the kernel down. The shutdown
+    // unregisters the public:// stream wrapper, so cleanup in tearDown() made
+    // FileSystem::delete() raise "Unable to find the wrapper" warnings.
+    // A failed test skips this method; nothing is left behind, because
+    // KernelTestBase::tearDown() drops the test tables and public:// is a
+    // fresh in-memory vfs root for each test.
     $this->cleanupUtilikitArtifacts();
 
-    parent::tearDown();
+    parent::assertPostConditions();
   }
 
 }

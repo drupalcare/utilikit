@@ -128,7 +128,8 @@ class UtilikitServiceProvider {
    *
    * @return bool
    *   TRUE if the CSS and file were successfully updated, FALSE otherwise.
-   *   Returns FALSE if no classes provided or no valid classes found.
+   *   Returns FALSE if no classes provided, no valid classes found, or the
+   *   stored total would exceed the stored-class limit (nothing is stored).
    */
   public function updateCssAndFile(array $classes): bool {
     if (empty($classes)) {
@@ -140,7 +141,17 @@ class UtilikitServiceProvider {
       return FALSE;
     }
 
-    $allClasses = $this->stateManager->addKnownClasses($validClasses);
+    // Entity saves and queued update-button requests reach this method, so
+    // the stored-class limit applies: storing past it would stop CSS
+    // regeneration for every class already known.
+    $allClasses = $this->stateManager->addKnownClassesWithinLimit($validClasses);
+    if ($allClasses === NULL) {
+      $this->logger->warning('Refused to store @count utility classes: the stored total would exceed @limit.', [
+        '@count' => count($validClasses),
+        '@limit' => UtilikitConstants::MAX_CLASSES_WARNING_THRESHOLD,
+      ]);
+      return FALSE;
+    }
     $css = $this->cssGenerator->generateCssFromClasses($allClasses);
     $this->stateManager->setGeneratedCss($css);
 

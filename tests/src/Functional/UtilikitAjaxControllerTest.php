@@ -289,6 +289,46 @@ class UtilikitAjaxControllerTest extends UtilikitFunctionalTestBase {
   }
 
   /**
+   * Tests a request that would pass the stored-class limit stores nothing.
+   *
+   * Covers both modes that store classes: static and head.
+   */
+  public function testUpdateCssRefusedPastStoredClassLimit(): void {
+    $this->drupalLogin($this->webUser);
+
+    foreach (['static', 'head'] as $mode) {
+      $this->config('utilikit.settings')
+        ->set('rendering_mode', $mode)
+        ->save();
+
+      // One below the limit: two new valid classes would take the stored
+      // total one past it.
+      $seed = [];
+      for ($i = 0; $i < UtilikitConstants::MAX_CLASSES_WARNING_THRESHOLD - 1; $i++) {
+        $seed[] = 'uk-pd--' . $i;
+      }
+      $this->container->get('state')->set(UtilikitConstants::STATE_KNOWN_CLASSES, $seed);
+
+      $body = $this->drupalPostJson('/utilikit/update-css', [
+        'classes' => ['uk-mg--1', 'uk-mg--2'],
+      ], [
+        'X-Requested-With' => 'XMLHttpRequest',
+        'X-CSRF-Token' => $this->getSessionToken(),
+      ]);
+
+      $this->assertSame(400, $this->getLastJsonResponseStatusCode(), $mode);
+      $decoded = json_decode((string) $body, TRUE);
+      $this->assertIsArray($decoded, $mode);
+      $this->assertSame('error', $decoded['status'] ?? NULL, $mode);
+
+      $known = $this->getKnownClasses();
+      $this->assertCount(UtilikitConstants::MAX_CLASSES_WARNING_THRESHOLD - 1, $known, $mode);
+      $this->assertNotContains('uk-mg--1', $known, $mode);
+      $this->assertNotContains('uk-mg--2', $known, $mode);
+    }
+  }
+
+  /**
    * Reads the stored known classes, bypassing the state cache.
    *
    * @return array
