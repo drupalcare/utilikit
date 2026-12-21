@@ -22,7 +22,8 @@ the record for those.
 - PHP 8.3 is the minimum, matching Drupal 11.2.
 - UtiliKit CKEditor: the plugin bundles are rebuilt, and the color picker label reads "Pick a color".
 - The module description on the Extend page links to the documentation and the live demo again.
-- Coding standards and JavaScript lint fixes across the module; no change in behaviour.
+- Coding standards and JavaScript lint fixes across the module; no change in behavior.
+- Test Suite: accepts `flow-start` and `flow-end`, which the CSS specification now reports for `flex-start` and `flex-end` (Chrome already does).
 
 ## [1.0.8] — 2026-11-27
 

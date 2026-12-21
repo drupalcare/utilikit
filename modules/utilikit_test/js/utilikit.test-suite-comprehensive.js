@@ -340,6 +340,15 @@
         testData.testType === 'color-alpha'
       )
         passed = UtilikitTestRunner.colorsEqual(actual, expected);
+      else if (
+        (expected === 'flex-start' && actual === 'flow-start') ||
+        (expected === 'flex-end' && actual === 'flow-end')
+      )
+        // CSS Box Alignment 3 makes flex-start and flex-end legacy aliases of
+        // flow-start and flow-end, serialized as the flow-* names (CSS Working
+        // Group issue 14052). Chrome 159 already does this (measured
+        // 2026-12-20).
+        passed = true;
       else if (expected.includes('vh') || expected.includes('vw'))
         passed = actual.includes('px') && parseFloat(actual) > 0;
       else if (
